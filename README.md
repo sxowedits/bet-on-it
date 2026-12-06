@@ -11,20 +11,18 @@ A fast, minimal game for learning the Hebrew alef-bet. A letter's name is called
 - Rewards: XP and levels, coins, combos, fever mode, golden questions, streaks with streak freezes, daily and weekly chests, a weekly challenge, 33 badges, and 31 word cards to collect
 - Bronze, silver and gold rings on each letter as you master it
 - A shop with themes, letter styles and power-ups
-- Accounts with Google or email and password, or play as a guest
+- No sign-up needed: progress saves in your browser, and a transfer code moves it to another device
+- Optional accounts (Google or email) through Firebase, switched on by adding a config
 
 ## How saving works
 
-| How you play | Where progress is saved |
-| --- | --- |
-| Guest | In that browser only |
-| Signed in | In Firebase, private to your account, on every device |
+Right now the site runs in guest mode: progress saves in each player's own browser, and nothing is sent anywhere. To move progress to another device, tap **Transfer** on the home screen, copy the code, and enter it on the other device.
 
-When a guest creates an account, their guest progress moves into the new account.
+If accounts are switched on later (below), signed-in players' progress is saved privately in Firebase and follows them to any device. A guest who creates an account brings their progress with them.
 
-## Setting up accounts (Firebase)
+## Optional: turning on accounts (Firebase)
 
-The site works without this, in guest-only mode. To turn on accounts:
+The site works fully without this. Firebase needs a Google account, so whoever owns that account sets it up:
 
 1. Create a project at https://console.firebase.google.com
 2. Add a **web app** and copy its config into `firebase-config.js`

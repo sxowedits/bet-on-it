@@ -85,6 +85,7 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .abtn.g{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ln)}.abtn.e{background:var(--sf)}.abtn.gu{color:var(--mut);font-weight:700}.abtn svg{width:22px;height:22px}
 .af{display:grid;gap:10px;margin-top:12px;text-align:left}
 .af input{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);padding:0 14px;font:16px Manrope,sans-serif;-webkit-user-select:text;user-select:text}.af input:focus{outline:2px solid var(--ac);outline-offset:-1px}
+.af textarea{width:100%;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);padding:12px 14px;font:14px/1.4 ui-monospace,Menlo,monospace;resize:none;word-break:break-all;-webkit-user-select:text;user-select:text}.af textarea:focus{outline:2px solid var(--ac);outline-offset:-1px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--sf);border-radius:16px;padding:5px}.seg button{min-height:44px;border-radius:12px;font-weight:700;font-size:15px;color:var(--mut)}.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .aerr{color:var(--bad);font-weight:700;font-size:14px;min-height:20px;margin-top:10px}.aerr.okm{color:var(--ac)}
 .alink{color:var(--ac);font-weight:700;font-size:14px;min-height:44px}
@@ -596,7 +597,7 @@ $('#mPick').textContent=sel.length===L.length?'All 31':sel.length+' chosen';$('#
 $('#mBadges').textContent=Object.keys(S.badges).length+' of '+B.length;$('#mShop').textContent=(S.pu.time+S.pu.half+S.pu.hint)+' power-ups';
 $('#foot').textContent=`Best ${S.best} · ${S.rounds} round${S.rounds===1?'':'s'} played · ${synced?'Saved to your account':'Saved on this device'}`;sndIcons();
 const av=$('#avBtn');av.hidden=MODE==='claude';if(ACC){av.className='av in';av.textContent=(myName()[0]||'?').toUpperCase()}else{av.className='av';av.innerHTML=IC.user}
-$('#mBoardT').textContent=MODE==='fb'?'Leaderboard':'Family'}
+$('#mBoardT').textContent=MODE==='fb'?'Leaderboard':MODE==='local'?'Transfer':'Family';if(MODE==='local'){$('#mBoard').textContent='Move progress';const bt=$('#mBoardT').parentElement;if(!bt.dataset.tr){bt.dataset.tr=1;bt.removeAttribute('data-go');bt.querySelector('svg').innerHTML='<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/>';bt.addEventListener('click',openTransfer)}}}
 function rPick(){$('#lg').innerHTML=L.map(l=>`<button class="lt t${tier(l.id)}" data-id="${l.id}" aria-pressed="${S.sel.includes(l.id)}" aria-label="${l.n}">${l.g}<i><s style="width:${mprog(l.id)*100}%"></s></i></button>`).join('');
 $('#vr').innerHTML=V.map(v=>`<button data-v="${v.k}" aria-pressed="${S.vow.includes(v.k)}" aria-label="${v.n}"><span class="he">בּ${v.m[0]}</span><small>${v.k}</small></button>`).join('');
 $('#plainTog').checked=S.plain;$('#plainTog').disabled=!S.vow.length;$('#plainWrap').classList.toggle('off',!S.vow.length);pkCount()}
@@ -847,7 +848,26 @@ $('#acAv').textContent=(myName()[0]||'?').toUpperCase();$('#acName').textContent
 $('#nickF').addEventListener('submit',ev=>{ev.preventDefault();const v=$('#nickI').value.trim().slice(0,24);if(!v){$('#nickI').focus();return}S.nick=v;save();boardPush();closeSheet();rHome();toast('Name saved','Shown as '+v+' on the leaderboard')});return}
 if(MODE==='fb'){sheet(`<div class="av big">${IC.user}</div><h2>Playing as guest</h2><p class="mut" style="margin-top:6px">Your progress is saved on this device only. Sign in to keep it safe, play on other devices and join the leaderboard.</p><div class="btns"><button class="cta" data-in>Sign in or create account</button><button class="ghost" data-x>Keep playing</button></div>`,
 e=>{if(e.target.closest('[data-in]')){closeSheet();show('auth')}else if(e.target.closest('[data-x]'))closeSheet()});return}
-sheet(`<div class="av big">${IC.user}</div><h2>Saved on this device</h2><p class="mut" style="margin-top:6px">Accounts aren’t switched on for this copy of the game yet, so progress stays in this browser.</p><div class="btns"><button class="cta" data-x>OK</button></div>`,e=>{if(e.target.closest('[data-x]'))closeSheet()})}
+openTransfer()}
+async function packState(){const j=JSON.stringify(Object.assign(clone(S),{ghost:{}}));let bytes=new TextEncoder().encode(j),pre='BOI1';
+if(window.CompressionStream){try{bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());pre='BOI2'}catch(e){}}
+let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return pre+'.'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function unpackState(code){const m=String(code).replace(/\s+/g,'').match(/^BOI([12])\.([A-Za-z0-9_-]+)$/);if(!m)throw 0;let b=m[2].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+let bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));if(m[1]==='2'){if(!window.DecompressionStream)throw 0;bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}
+const o=JSON.parse(new TextDecoder().decode(bytes));if(!o||typeof o!=='object'||Array.isArray(o))throw 0;return fix(o)}
+async function openTransfer(){let code='';try{code=await packState()}catch(e){}let sure=false;
+sheet(`<div class="av big">${IC.user}</div><h2>Your progress</h2><p class="mut" style="margin-top:6px">It\u2019s saved in this browser. To play on another phone or computer, copy your transfer code here and enter it there.</p>
+<div class="btns"><button class="cta" data-copy>Copy my transfer code</button><button class="ghost" data-enter>Enter a transfer code</button></div>
+<div class="af" id="trBox" hidden style="margin-top:16px"><textarea id="trCode" rows="4" placeholder="Paste a code that starts with BOI" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p class="aerr" id="trErr" style="margin-top:0"></p><button class="cta" data-load hidden>Load this progress</button></div>`,
+async e=>{const t=$('#trCode'),box=$('#trBox'),er=$('#trErr'),ld=$('[data-load]');
+if(e.target.closest('[data-copy]')){box.hidden=false;ld.hidden=true;t.value=code;t.readOnly=true;er.classList.add('okm');
+try{await navigator.clipboard.writeText(code);er.textContent='Copied. Paste it on your other device, under Enter a transfer code.'}catch(x){t.focus();t.select();er.textContent='Select the code and copy it.'}}
+else if(e.target.closest('[data-enter]')){box.hidden=false;ld.hidden=false;t.readOnly=false;t.value='';er.textContent='';er.classList.remove('okm');sure=false;ld.textContent='Load this progress';t.focus()}
+else if(e.target.closest('[data-load]')){er.classList.remove('okm');if(!t.value.trim()){er.textContent='Paste a transfer code first.';return}
+let o;try{o=await unpackState(t.value)}catch(x){er.textContent='That code doesn\u2019t look right. Copy the whole thing and try again.';return}
+if(!sure){sure=true;ld.textContent='Tap again to replace it';er.textContent='This swaps what\u2019s here for level '+lvInfo(o.xp).lv+' with '+N(o.coins)+' coins.';return}
+S=o;save();prep();applyTheme();closeSheet();show('home');toast('Progress loaded','Level '+LV()+' · '+S.coins+' coins')}});
+$('#trCode').addEventListener('input',()=>{$('#trErr').textContent='';sure=false;const ld=$('[data-load]');if(ld)ld.textContent='Load this progress'})}
 async function fbInit(){const B='https://www.gstatic.com/firebasejs/10.12.2/';
 try{const[a,au,fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
 const app=a.initializeApp(CFG);FB={auth:au.getAuth(app),db:fs.getFirestore(app),m:Object.assign({},au,fs)};
