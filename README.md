@@ -37,8 +37,8 @@ Firebase web config values are meant to be public. The Firestore rules keep each
 - `index.html`: the whole game (HTML, CSS and JavaScript in one file)
 - `firebase-config.js`: Firebase settings
 - `firestore.rules`: database security rules
-- `fonts/`: Handjet and Rubik Spray Paint (trimmed to Hebrew), with their licenses
-- `icons/`, `manifest.webmanifest`: app icons, so the game can be added to a phone's home screen
+- `handjet.woff2`, `rubik-spray.woff2`: Handjet and Rubik Spray Paint (trimmed to Hebrew), with their licenses in the `OFL-*.txt` files
+- `favicon.svg`, `icon-*.png`, `apple-touch-icon.png`, `manifest.webmanifest`: app icons, so the game can be added to a phone's home screen
 
 There's no build step. It's a static site served by GitHub Pages.
 
