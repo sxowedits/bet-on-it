@@ -95,8 +95,7 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
   <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#2448ff"/><path d="M29 31h31q10 0 10 10v27M27 68h51" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="51" r="5.5" fill="#fff"/></svg>
   <h1>Bet On It</h1>
   <p class="tagl">Learn the Hebrew alef-bet, one fast round at a time.</p>
-  <button class="abtn g" id="aGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
-  <button class="abtn e" id="aEmailBtn">Continue with email</button>
+  <button class="abtn e" id="aEmailBtn">Sign in with email</button>
   <form class="af" id="aForm" hidden novalidate>
     <div class="seg" id="aSeg"><button type="button" data-a="in" aria-pressed="true">Sign in</button><button type="button" data-a="up" aria-pressed="false">Create account</button></div>
     <input id="aName" type="text" placeholder="Your name" autocomplete="nickname" maxlength="24" hidden>
@@ -832,19 +831,15 @@ catch(x){pendingNick='';aErr(authMsg(x))}btn.disabled=false;btn.textContent=aMod
 $('#aForgot').addEventListener('click',async()=>{if(!FB){aErr('Accounts are still loading. Try again in a second.');return}const em=$('#aEmail').value.trim();
 if(!/^\S+@\S+\.\S+$/.test(em)){aErr('Type your email above first, then tap Forgot password.');$('#aEmail').focus();return}
 try{await FB.m.sendPasswordResetEmail(FB.auth,em);aErr('Check '+em+' for a link to reset your password.',true)}catch(x){aErr(authMsg(x))}});
-$('#aGoogle').addEventListener('click',async()=>{if(!FB){aErr('Accounts are still loading. Try again in a second.');return}aErr('');
-const pv=new FB.m.GoogleAuthProvider();pv.setCustomParameters({prompt:'select_account'});
-try{await FB.m.signInWithPopup(FB.auth,pv)}catch(x){const c=(x&&x.code)||'';if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){FB.m.signInWithRedirect(FB.auth,pv).catch(y=>aErr(authMsg(y)))}
-else if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')aErr(authMsg(x))}});
 $('#aGuest').addEventListener('click',enterGuest);
 function enterGuest(){lsSet('boi-guest','1');KEY='boi-guest-v1';S=loadLocal();prep();applyTheme();synced=false;didAfter=false;show('home');afterSync()}
 $('#avBtn').addEventListener('click',openAccount);
 function openAccount(){
-if(MODE==='fb'&&ACC){const g=(ACC.providerData||[]).some(p=>p.providerId==='google.com');
+if(MODE==='fb'&&ACC){
 sheet(`<div class="av big in" id="acAv"></div><h2 id="acName"></h2><p class="mut" id="acMail"></p>
 <form class="af" id="nickF" novalidate style="margin-top:18px"><label class="sm mut" for="nickI">Name on the leaderboard</label><input id="nickI" maxlength="24" autocomplete="nickname"><button class="ghost" type="submit">Save name</button></form>
 <div class="btns"><button class="ghost" data-out>Sign out</button></div>`,e=>{if(e.target.closest('[data-out]')){closeSheet();FB.m.signOut(FB.auth).catch(()=>{})}});
-$('#acAv').textContent=(myName()[0]||'?').toUpperCase();$('#acName').textContent=myName();$('#acMail').textContent=(ACC.email||'')+' · signed in with '+(g?'Google':'email');$('#nickI').value=myName();
+$('#acAv').textContent=(myName()[0]||'?').toUpperCase();$('#acName').textContent=myName();$('#acMail').textContent=ACC.email||'';$('#nickI').value=myName();
 $('#nickF').addEventListener('submit',ev=>{ev.preventDefault();const v=$('#nickI').value.trim().slice(0,24);if(!v){$('#nickI').focus();return}S.nick=v;save();boardPush();closeSheet();rHome();toast('Name saved','Shown as '+v+' on the leaderboard')});return}
 if(MODE==='fb'){sheet(`<div class="av big">${IC.user}</div><h2>Playing as guest</h2><p class="mut" style="margin-top:6px">Your progress is saved on this device only. Sign in to keep it safe, play on other devices and join the leaderboard.</p><div class="btns"><button class="cta" data-in>Sign in or create account</button><button class="ghost" data-x>Keep playing</button></div>`,
 e=>{if(e.target.closest('[data-in]')){closeSheet();show('auth')}else if(e.target.closest('[data-x]'))closeSheet()});return}

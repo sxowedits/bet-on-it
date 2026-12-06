@@ -12,7 +12,7 @@ A fast, minimal game for learning the Hebrew alef-bet. A letter's name is called
 - Bronze, silver and gold rings on each letter as you master it
 - A shop with themes, letter styles and power-ups
 - No sign-up needed: progress saves in your browser, and a transfer code moves it to another device
-- Optional accounts (Google or email) through Firebase, switched on by adding a config
+- Optional email and password accounts through Firebase, switched on by adding a config
 
 ## How saving works
 
@@ -26,7 +26,7 @@ The site works fully without this. Firebase needs a Google account, so whoever o
 
 1. Create a project at https://console.firebase.google.com
 2. Add a **web app** and copy its config into `firebase-config.js`
-3. **Authentication › Sign-in method:** turn on **Google** and **Email/Password**
+3. **Authentication › Sign-in method:** turn on **Email/Password**
 4. **Authentication › Settings › Authorized domains:** add `sxowedits.github.io` (and any custom domain)
 5. **Firestore Database:** create a database, then paste the contents of `firestore.rules` into its **Rules** tab and publish
 
