@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each player can only read and write their own progress.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Weekly leaderboard: signed-in players can read it; each player writes only their own row.
+    match /board/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['wk','score','rounds','lv','name','at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 24;
+    }
+  }
+}
