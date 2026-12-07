@@ -668,6 +668,27 @@ $('#pkName').textContent=v.n+' · '+(k==='sv'?'short “e” or silent':'“'+v.
 /* letters from pasted text */
 const CH2ID={};L.forEach(l=>{const b=l.g.normalize('NFD')[0];if(!'בכפש'.includes(b))CH2ID[b]=l.id});
 const VOWC={0x05B7:'pa',0x05B2:'pa',0x05B8:'ka',0x05C7:'ka',0x05B4:'ch',0x05B5:'ts',0x05B6:'sg',0x05B1:'sg',0x05B9:'oc',0x05BA:'oc',0x05B3:'oc',0x05BB:'kb',0x05B0:'sv'};
+const ENL={alef:'alef aleph alif',bet:'bet beit bais beis bayt',vet:'vet veit vais veis',gimel:'gimel gimmel gimmal',dalet:'dalet daled dalid dalit daleth',hey:'hey hei he hay heh',vav:'vav vov waw vuv',zayin:'zayin zayen zain zayn',
+chet:'chet het ches khet heth cheth',tet:'tet tes teth',yod:'yod yud yodh',kaf:'kaf caf kaph kaff',chaf:'chaf khaf chof khof chaph',lamed:'lamed lamid lamedh',mem:'mem',nun:'nun noon',samech:'samech samekh samach samek somech',ayin:'ayin ayen',
+pey:'pey pay pe pei peh',fey:'fey fay fe fei feh',tsadi:'tsadi tzadi tsade tzade tzadik tsadik tsaddi sadi tzaddik',kuf:'kuf kof qof koof qoph kuph',resh:'resh reish raysh reysh',shin:'shin',sin:'sin seen',tav:'tav taf tov sav'};
+const ENV={pa:'patach patah patakh',ka:'kamatz kametz kamats komatz qamats',ch:'chirik hiriq chiriq hirik',ts:'tsere tzere tzeirei tseirei tzeire',sg:'segol segul',oc:'cholam holam cholem holem',kb:'kubutz kibbutz kubbutz qubbuts',sh:'shuruk shurik shurek',sv:'sheva shva shwa schwa'};
+const SNDV={ah:['pa','ka'],oh:['oc','ov'],ee:['ch','cy'],eh:['sg'],ay:['ts','ty'],ooh:['kb','sh'],oo:['kb','sh']};
+const FINW={chaf:'chafs',khaf:'chafs',kaf:'chafs',chof:'chafs',mem:'mems',nun:'nuns',fey:'feys',fe:'feys',pey:'feys',pe:'feys',pay:'feys',fay:'feys',tsadi:'tsadis',tzadi:'tsadis',tzadik:'tsadis',tsadik:'tsadis',sadi:'tsadis',tsade:'tsadis',tzade:'tsadis'};
+const NAME2L={},NAME2V={};for(const[id,w]of Object.entries(ENL))w.split(' ').forEach(x=>NAME2L[x]=id);for(const[k,w]of Object.entries(ENV))w.split(' ').forEach(x=>NAME2V[x]=k);
+const FILL=new Set('final sofit version versions vowel vowels letter letters all and or plus with both look alike lookalike lookalikes vs versus sound sounds the mark marks'.split(' '));
+function scanEnglish(txt){const lc={},vc={};let used=0;
+for(const line of String(txt||'').slice(0,20000).split(/\n+/)){const tk=line.toLowerCase().replace(/[^a-z]+/g,' ').trim().split(' ').filter(Boolean);if(!tk.length)continue;
+const L1=[],V1=[];let hits=0,fill=0;const vavCtx=tk.includes('vav')&&(tk.includes('oh')||tk.includes('ooh'));
+for(let i=0;i<tk.length;i++){const w=tk[i],nx=tk[i+1];
+if(w==='all'&&(nx==='vowels'||nx==='vowel')){V.forEach(v=>V1.push(v.k));hits+=2;i++;continue}
+if(w==='all'&&(nx==='letters'||nx==='letter')){L.forEach(l=>L1.push(l.id));hits+=2;i++;continue}
+if(w==='final'&&FINW[nx]){L1.push(FINW[nx]);hits+=2;i++;continue}
+if(FINW[w]&&nx==='sofit'){L1.push(FINW[w]);hits+=2;i++;continue}
+if(vavCtx&&w==='oh'){V1.push('ov');hits++;continue}if(vavCtx&&(w==='ooh'||w==='oo')){V1.push('sh');hits++;continue}
+if(NAME2L[w]){L1.push(NAME2L[w]);hits++;continue}if(NAME2V[w]){V1.push(...(NAME2V[w]==='oc'?['oc','ov']:NAME2V[w]==='ch'?['ch','cy']:NAME2V[w]==='ts'?['ts','ty']:[NAME2V[w]]));hits++;continue}
+if(SNDV[w]){V1.push(...SNDV[w]);hits++;continue}if(FILL.has(w))fill++}
+if(hits&&(hits+fill)/tk.length>=.6){used++;L1.forEach(id=>lc[id]=(lc[id]||0)+1);V1.forEach(k=>vc[k]=(vc[k]||0)+1)}}
+return{lc,vc,used}}
 function scanText(txt){const t=String(txt||'').slice(0,20000).normalize('NFD'),units=[];
 for(const ch of t){const c=ch.codePointAt(0);if(c>=0x05D0&&c<=0x05EA)units.push({b:ch,m:new Set()});else if(c>=0x0591&&c<=0x05C7&&units.length&&units[units.length-1].b)units[units.length-1].m.add(c);else units.push({})}
 const pointed=units.some(u=>u.b&&[...u.m].some(c=>(c>=0x05B0&&c<=0x05BC)||c===0x05C1||c===0x05C2||c===0x05C7));
@@ -681,11 +702,12 @@ if(pointed&&u.b==='ו'&&v==='oc'&&!d&&prev&&!prev.v){prev.v='ov';continue}
 if(pointed&&u.b==='י'&&!v&&!d&&prev&&(prev.v==='ch'||prev.v==='ts')){prev.v=prev.v==='ch'?'cy':'ty';continue}
 prev={ids:idsOf(u),v};recs.push(prev)}
 const lc={},vc={};recs.forEach(r=>{r.ids.forEach(id=>lc[id]=(lc[id]||0)+1);if(r.v)vc[r.v]=(vc[r.v]||0)+1});extraV.forEach(k=>vc[k]=(vc[k]||0)+1);
-return{pointed,letters:L.filter(l=>lc[l.id]).map(l=>[l.id,lc[l.id]]),vowels:V.filter(v=>vc[v.k]).map(v=>[v.k,vc[v.k]])}}
+const en=scanEnglish(txt);for(const k in en.lc)lc[k]=(lc[k]||0)+en.lc[k];for(const k in en.vc)vc[k]=(vc[k]||0)+en.vc[k];
+return{heb:recs.length>0,eng:en.used,pointed,letters:L.filter(l=>lc[l.id]).map(l=>[l.id,lc[l.id]]),vowels:V.filter(v=>vc[v.k]).map(v=>[v.k,vc[v.k]])}}
 let pasteDraft='';
 function openPaste(){let res=null,tmr=0;
-sheet(`<h2>Pick letters from text</h2><p class="mut" style="margin-top:6px">Paste Hebrew from your homework or a worksheet. Every letter and vowel mark in it gets picked for you.</p>
-<div class="af" style="margin-top:14px"><textarea id="txIn" class="he" dir="rtl" rows="5" placeholder="שָׁלוֹם עוֹלָם" style="font-family:var(--hf),'Noto Sans Hebrew',serif;font-size:22px;line-height:1.6"></textarea>
+sheet(`<h2>Pick letters from text</h2><p class="mut" style="margin-top:6px">Paste your homework. It can be Hebrew text, or a list in English like “bet/vet/kaf/chaf” or vowel sounds like “ah” and “ee.” The letters and vowels in it get picked for you.</p>
+<div class="af" style="margin-top:14px"><textarea id="txIn" class="he" dir="rtl" rows="5" placeholder="שָׁלוֹם  or  bet/vet/kaf/chaf" style="font-family:var(--hf),'Noto Sans Hebrew',serif;font-size:22px;line-height:1.6"></textarea>
 <button class="ghost" type="button" data-paste>Paste from clipboard</button><p class="aerr" id="txErr" style="margin-top:0"></p></div>
 <div id="txOut" hidden style="text-align:left"><p class="sub" id="txL"></p><div class="fnd he" id="txLs" dir="rtl"></div><p class="sub" id="txV"></p><div class="fnd he" id="txVs" dir="rtl"></div><p class="note" id="txNote"></p>
 <div class="btns"><button class="cta" data-use>Practice only these</button><button class="ghost" data-add>Add to my letters</button></div></div>`,
@@ -696,11 +718,11 @@ if(use){S.sel=ls.slice();S.vow=vs.slice()}else{S.sel=[...new Set([...S.sel,...ls
 pasteDraft='';save();closeSheet();rPick();$('#pkName').textContent=`Picked ${ls.length} letter${ls.length===1?'':'s'}${vs.length?' and '+vs.length+' vowel'+(vs.length===1?'':'s'):''} from your text`;toast(use?'Letters set from your text':'Letters added from your text',ls.length+' letters'+(vs.length?' · '+vs.length+' vowels':''))});
 const ti=$('#txIn');ti.value=pasteDraft;
 function run(){pasteDraft=ti.value;const er=$('#txErr');er.classList.remove('okm');er.textContent='';if(!ti.value.trim()){$('#txOut').hidden=true;res=null;return}
-res=scanText(ti.value);if(!res.letters.length&&!res.vowels.length){$('#txOut').hidden=true;er.textContent='No Hebrew letters found. Paste text written in Hebrew letters.';res=null;return}
+res=scanText(ti.value);if(!res.letters.length&&!res.vowels.length){$('#txOut').hidden=true;er.textContent='No letters found. Paste Hebrew text, or letter names like bet, kaf or final mem.';res=null;return}
 $('#txOut').hidden=false;$('#txL').textContent=`${res.letters.length} letter${res.letters.length===1?'':'s'} found`;
 $('#txLs').innerHTML=res.letters.map(([id,n])=>`<span title="${LI[id].n}">${LI[id].g}<small>${n}</small></span>`).join('');
 $('#txV').textContent=res.vowels.length?`${res.vowels.length} vowel${res.vowels.length===1?'':'s'} found`:'No vowel marks found';$('#txVs').innerHTML=res.vowels.map(([k,n])=>`<span title="${VI[k].n}">בּ${VI[k].m}<small>${n}</small></span>`).join('');
-$('#txNote').textContent=res.pointed?'':'This text has no vowel dots, so both forms of ב, כ, פ and ש are included.'}
+$('#txNote').textContent=[res.heb&&!res.pointed?'The Hebrew has no vowel dots, so both forms of ב, כ, פ and ש are included.':'',res.eng?`Read letter and vowel names from ${res.eng} line${res.eng===1?'':'s'}.`:''].filter(Boolean).join(' ')}
 ti.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(run,150)});if(ti.value)run();else ti.focus()}
 $('#vsets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vow=b.dataset.vs==='all'?V.map(v=>v.k):[];save();rPick();$('#pkName').textContent=S.vow.length?'All 12 vowels added':'Vowels cleared'});
 $('#plainTog').addEventListener('change',e=>{S.plain=e.target.checked;save()});
