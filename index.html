@@ -152,9 +152,9 @@ h3{font-size:17px;margin:26px 0 4px}.sm{font-size:14px}
 .lt i{position:absolute;left:9px;right:9px;bottom:6px;height:3px;border-radius:2px;background:color-mix(in srgb,currentColor 20%,transparent);overflow:hidden}.lt i s{display:block;height:100%;background:var(--ac)}
 .t1{box-shadow:inset 0 0 0 2.5px #c98a55}.t2{box-shadow:inset 0 0 0 2.5px #9ba6b4}.t3{box-shadow:inset 0 0 0 3px var(--gold)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut);font-weight:600}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
-.vr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.vr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
 .vr button{border-radius:14px;background:var(--sf);padding:8px 0;display:grid;justify-items:center;color:var(--mut)}
-.vr .he{font-size:30px;line-height:1.35}.vr small{font-weight:800;font-size:14px}.vr button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vr .he{font-size:27px;line-height:1.4}.vr small{font-weight:800;font-size:14px}.vr button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tog{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600;min-height:44px}.tog input{width:22px;height:22px;accent-color:var(--ac)}.tog.off{opacity:.4}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 .stick{position:sticky;bottom:0;padding:18px 0 calc(env(safe-area-inset-bottom) + 6px);background:linear-gradient(transparent,var(--bg) 35%);margin-top:16px}
@@ -165,8 +165,9 @@ h3{font-size:17px;margin:26px 0 4px}.sm{font-size:14px}
   <p class="hint" id="pkName">Tap letters to add or remove them.</p>
   <div class="lg he" id="lg" dir="rtl"></div>
   <div class="legend"><span><i class="t1"></i>Bronze · 3 right</span><span><i class="t2"></i>Silver · mastered</span><span><i class="t3"></i>Gold · 20 right at 90%</span></div>
-  <h3>Vowels</h3><p class="mut sm">Add vowels to practice syllables like בָּ and שִׁי.</p>
-  <div class="vr" id="vr"></div>
+  <h3>Vowels</h3><p class="mut sm">Pick the exact vowel marks to practice, like בָּ or בִּי.</p>
+  <div class="sets" id="vsets" style="padding-bottom:0"><button data-vs="all">All vowels</button><button data-vs="none">Clear vowels</button></div>
+  <div class="vr" id="vr" dir="rtl"></div>
   <label class="tog" id="plainWrap"><input type="checkbox" id="plainTog"> Mix in plain letters too</label>
   <div class="stick"><button class="cta" id="pkPlay">Play</button></div>
 </section>
@@ -294,7 +295,7 @@ html.fever .gm{color:var(--aci);text-shadow:none}html.fever .pips i.f{background
   <header class="hd"><button class="ib" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Learn</h2></header>
   <p class="mut sm">Tap any letter to see its name and sound and hear it. Rings show bronze, silver and gold.</p>
   <div class="lg big" id="lgL" dir="rtl" style="margin-top:12px"></div>
-  <h3>Vowels</h3><p class="mut sm">Shown on בּ. The marks sit under or beside any letter.</p>
+  <h3>Vowels</h3><p class="mut sm">All 12, shown on בּ. The same marks go under or beside any letter.</p>
   <div class="vt" id="vt"></div>
 </section>
 <section id="words" class="scr">
@@ -423,7 +424,9 @@ const likeOf=id=>[...new Set(LIKE.filter(g=>g.includes(id)).flat())].filter(x=>x
 const PLAIN=[...'אבגדהוזחטיכךלמםנןסעפףצץקרשת'];
 const LIKEP=[['ב','כ'],['ד','ר','ך'],['ה','ח','ת'],['ו','ז','ן','י'],['ס','ם'],['ט','מ'],['ע','צ'],['ג','נ'],['פ','ף'],['צ','ץ'],['ה','ק']];
 const likeP=g=>[...new Set(LIKEP.filter(x=>x.includes(g)).flat())].filter(x=>x!==g);
-const V=[{k:'a',m:['ָ','ַ'],n:'Kamatz · Patach'},{k:'e',m:['ֵ','ֶ'],n:'Tsere · Segol'},{k:'i',m:['ִי','ִ'],n:'Chirik'},{k:'o',m:['ֹ','וֹ'],n:'Cholam'},{k:'u',m:['ֻ','וּ'],n:'Kubutz · Shuruk'}];
+const V=[{k:'pa',m:'\u05B7',n:'Patach',s:'a'},{k:'ka',m:'\u05B8',n:'Kamatz',s:'a'},{k:'cy',m:'\u05B4\u05D9',n:'Chirik with yod',s:'i'},{k:'ch',m:'\u05B4',n:'Chirik',s:'i'},{k:'ty',m:'\u05B5\u05D9',n:'Tsere with yod',s:'e'},{k:'ts',m:'\u05B5',n:'Tsere',s:'e'},{k:'sg',m:'\u05B6',n:'Segol',s:'e'},{k:'ov',m:'\u05D5\u05B9',n:'Cholam with vav',s:'o'},{k:'oc',m:'\u05B9',n:'Cholam',s:'o'},{k:'sh',m:'\u05D5\u05BC',n:'Shuruk',s:'u'},{k:'kb',m:'\u05BB',n:'Kubutz',s:'u'},{k:'sv',m:'\u05B0',n:'Sheva',s:"'"}];
+const OLDV={a:['pa','ka'],e:['ty','ts','sg'],i:['cy','ch'],o:['ov','oc'],u:['sh','kb']};
+const canV=(id,k)=>!LI[id].fin&&!(k==='sv'&&LI[id].s==='silent');
 const VI=Object.fromEntries(V.map(v=>[v.k,v]));
 const TH=[{id:'paper',n:'Paper',d:'Follows light and dark mode',p:0,c:null},
 {id:'sage',n:'Sage',p:120,c:['#eef2ea','#16231a','#66756a','#e0e8db','#d0dac9','#2f7a4b','#ffffff']},
@@ -509,7 +512,7 @@ const DEF={v:2,xp:0,coins:0,best:0,rounds:0,tc:0,syl:0,streak:0,last:'',gDay:'',
 pu:{time:1,half:1,hint:1},freeze:0,words:{},bests:{},ghost:{},golden:0,fevers:0,bossBeat:0,bossWins:0,spelled:0,wk:null,ws:null,recap:null,wkDone:0,epics:0,at:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function fix(o){const s=Object.assign(clone(DEF),o||{});if(!MODES[s.mode])s.mode='classic';s.pu=Object.assign({time:0,half:0,hint:0},s.pu);for(const k of['badges','st','words','bests','ghost'])if(!s[k]||typeof s[k]!=='object')s[k]={};
-for(const k of['sel','vow','owned','fonts'])if(!Array.isArray(s[k]))s[k]=clone(DEF[k]);return s}
+for(const k of['sel','vow','owned','fonts'])if(!Array.isArray(s[k]))s[k]=clone(DEF[k]);s.vow=[...new Set(s.vow.flatMap(k=>OLDV[k]||[k]))].filter(k=>VI[k]);return s}
 function loadLocal(){try{const j=JSON.parse(lsGet(KEY));if(j&&typeof j==='object')return fix(j)}catch(e){}return fix(null)}
 let S=loadLocal();
 function prep(){L.forEach(l=>{if(isM(l.id)&&!S.words[l.id])S.words[l.id]=1});roll()}
@@ -582,7 +585,7 @@ const li=lvInfo(S.xp);$('#lvN').textContent='Level '+li.lv;$('#lvT').textContent
 if(lv<MODES[S.mode].lv)S.mode='classic';$('#modes').innerHTML=Object.entries(MODES).map(([k,m])=>{const lk=lv<m.lv;return`<button data-mode="${k}" aria-pressed="${S.mode===k}"${lk?' class="lock"':''}>${lk?IC.lock:''}${m.n}${lk?' <small>Lv '+m.lv+'</small>':''}</button>`}).join('');
 const m=MODES[S.mode],sel=S.sel.filter(id=>LI[id]);
 const deckIds=S.mode==='spell'?['alef','gimel','shin','tav']:(sel.length>4?[0,1,2,3].map(i=>sel[Math.floor(i*(sel.length-1)/3)]):sel);
-const glyph=id=>S.mode==='syll'&&!LI[id].fin?LI[id].g+V[CORE.indexOf(id)%5<0?0:Math.abs(CORE.indexOf(id))%5].m[0]:LI[id].g;
+const glyph=id=>S.mode==='syll'&&!LI[id].fin?LI[id].g+V[Math.max(0,CORE.indexOf(id))%7].m:LI[id].g;
 $('#deck').innerHTML=deckIds.map((id,i)=>`<span class="he" style="transform:translateX(${-i*30}px) rotate(${(i-(deckIds.length-1)/2)*-9}deg)">${glyph(id)}</span>`).join('');
 $('#playSub').textContent=S.mode==='spell'?`${m.n} · ${m.dur}s · 31 words`:sel.length?`${m.n} · ${m.dur}s · ${sel.length} letter${sel.length===1?'':'s'}${S.mode==='classic'&&S.vow.length?' + vowels':''}`:'Pick some letters first';
 const bt=bossTier();$('#bossSlot').innerHTML=bossReady()?`<button class="boss" id="bossBtn"><span class="bi2">B${bt}</span><span><b>Boss round · level ${bt*5}</b><span>Score ${bossGoal(bt)} in 45s, look-alikes only. Win ${bossCoins(bt)} coins.</span></span></button>`:'';
@@ -598,11 +601,11 @@ $('#foot').textContent=`Best ${S.best} · ${S.rounds} round${S.rounds===1?'':'s'
 const av=$('#avBtn');av.hidden=MODE==='claude';if(ACC){av.className='av in';av.textContent=(myName()[0]||'?').toUpperCase()}else{av.className='av';av.innerHTML=IC.user}
 $('#mBoardT').textContent=MODE==='fb'?'Leaderboard':MODE==='local'?'Transfer':'Family';if(MODE==='local'){$('#mBoard').textContent='Move progress';const bt=$('#mBoardT').parentElement;if(!bt.dataset.tr){bt.dataset.tr=1;bt.removeAttribute('data-go');bt.querySelector('svg').innerHTML='<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/>';bt.addEventListener('click',openTransfer)}}}
 function rPick(){$('#lg').innerHTML=L.map(l=>`<button class="lt t${tier(l.id)}" data-id="${l.id}" aria-pressed="${S.sel.includes(l.id)}" aria-label="${l.n}">${l.g}<i><s style="width:${mprog(l.id)*100}%"></s></i></button>`).join('');
-$('#vr').innerHTML=V.map(v=>`<button data-v="${v.k}" aria-pressed="${S.vow.includes(v.k)}" aria-label="${v.n}"><span class="he">בּ${v.m[0]}</span><small>${v.k}</small></button>`).join('');
+$('#vr').innerHTML=V.map(v=>`<button data-v="${v.k}" aria-pressed="${S.vow.includes(v.k)}" aria-label="${v.n}"><span class="he">בּ${v.m}</span><small>${v.s}</small></button>`).join('');
 $('#plainTog').checked=S.plain;$('#plainTog').disabled=!S.vow.length;$('#plainWrap').classList.toggle('off',!S.vow.length);pkCount()}
 function pkCount(){const n=S.sel.length;$('#pkCount').textContent=n+' of '+L.length;$('#pkPlay').disabled=!n;$('#pkPlay').textContent=n?'Play':'Pick at least one letter'}
 function rLearn(){$('#lgL').innerHTML=L.map(l=>`<button class="lt t${tier(l.id)}" data-l="${l.id}"><span>${l.g}</span><small>${l.n}</small></button>`).join('');
-$('#vt').innerHTML=V.map(v=>`<div><span class="he">${v.m.map(m=>'בּ'+m).join('  ')}</span><p><b>“${v.k}” as in b${v.k}</b><span>${v.n}</span></p></div>`).join('')}
+$('#vt').innerHTML=V.map(v=>`<div><span class="he">בּ${v.m}</span><p><b>${v.n}</b><span>${v.k==='sv'?'a very short “e,” or silent':'sounds like “'+v.s+'” as in b'+v.s}</span></p></div>`).join('')}
 function rWords(){$('#wdCount').textContent=Object.keys(S.words).length+' / 31';$('#wl').innerHTML=L.map(l=>{const w=W[l.id];return S.words[l.id]?`<button class="wc" data-w="${l.id}"><span class="he">${w.w}</span><b>${w.m}</b><span>${w.t} · ${l.n}</span></button>`:`<button class="wc lock" data-l="${l.id}"><span class="he">${l.g}</span><b>Locked</b><span>Master ${l.n}</span><div class="bar"><i style="width:${mprog(l.id)*100}%"></i></div></button>`}).join('')}
 function rBadges(){const w=S.ws;$('#wkst').innerHTML=[[w.rounds,'rounds'],[w.ok,'right'],[w.score.toLocaleString(),'points'],[w.mast,'mastered']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 $('#bdCount').textContent=Object.keys(S.badges).length+' / '+B.length;$('#bg').innerHTML=B.map(b=>`<div class="bd${S.badges[b.id]?'':' lock'}"><span class="med">${b.sy}</span><b>${b.n}</b><span>${b.d}</span></div>`).join('')}
@@ -658,7 +661,9 @@ $('#sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 if(k==='all')s=L.map(l=>l.id);else if(k==='none')s=[];else if(k==='core')s=CORE.slice();else if(k==='fin')s=FIN.slice();else if(k==='look')s=L.map(l=>l.id).filter(id=>LOOK.includes(id));
 else{s=L.filter(l=>{const[c,w]=stat(l.id);return c+w>0&&!isM(l.id)}).sort((a,b)=>mprog(a.id)-mprog(b.id)).slice(0,10).map(l=>l.id);if(!s.length){toast('Nothing to work on yet','Play a round first and your tricky letters show up here');return}}
 S.sel=s;save();rPick();$('#pkName').textContent=b.textContent+' · '+s.length+' letters'});
-$('#vr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.v;S.vow=S.vow.includes(k)?S.vow.filter(x=>x!==k):[...S.vow,k];save();rPick();if(S.vow.includes(k))say('בּ'+VI[k].m[0])});
+$('#vr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.v,v=VI[k];S.vow=S.vow.includes(k)?S.vow.filter(x=>x!==k):[...S.vow,k];save();rPick();
+$('#pkName').textContent=v.n+' · '+(k==='sv'?'short “e” or silent':'“'+v.s+'”')+(S.vow.includes(k)?'':' · removed');if(S.vow.includes(k))say('בּ'+v.m)});
+$('#vsets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vow=b.dataset.vs==='all'?V.map(v=>v.k):[];save();rPick();$('#pkName').textContent=S.vow.length?'All 12 vowels added':'Vowels cleared'});
 $('#plainTog').addEventListener('change',e=>{S.plain=e.target.checked;save()});
 $('#lgL').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)openL(b.dataset.l)});
 $('#wl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)openW(b.dataset.w);else if(b.dataset.l)openL(b.dataset.l)});
@@ -682,22 +687,22 @@ document.addEventListener('pointerdown',()=>ac(),{once:true});
 /* game */
 const G={on:false,cd:0,q:null,sp:null,miss:new Map(),only:null,mode:'classic'};
 const mkL=id=>{const l=LI[id];return{key:id,lid:id,k:'L',g:l.g,p:l.n,sub:l.s==='silent'?'silent letter':'sounds like “'+l.s+'”',say:l.h}};
-const mkS=(id,vk)=>{const l=LI[id],v=VI[vk],g=l.g+v.m[Math.floor(Math.random()*v.m.length)];return{key:id+'-'+vk,lid:id,vk,k:'S',g,p:(l.s==='silent'?'':l.s)+vk,sub:'find the syllable',say:g}};
+const mkS=(id,vk)=>{const l=LI[id],v=VI[vk],g=l.g+v.m;return{key:id+'-'+vk,lid:id,vk,k:'S',g,p:(l.s==='silent'?'':l.s)+v.s,sub:v.n,say:g}};
 const mk=it=>it.k==='L'?mkL(it.lid):mkS(it.lid,it.vk);
 const elapsed=()=>performance.now()-G.t0-G.pz-(G.paused?performance.now()-G.ps:0);
 const mult=()=>Math.min(1+Math.floor(G.combo/5),5);
 const fever=()=>G.fevUntil>elapsed();
 function pool(){const m=G.mode;if(m==='practice')return G.only.map(mk);if(m==='boss')return L.map(l=>mkL(l.id));
 const sel=S.sel.filter(id=>LI[id]);if(!sel.length)return[];
-if(m==='syll'){let base=sel.filter(id=>!LI[id].fin);if(!base.length)base=CORE;const vs=S.vow.length?S.vow:V.map(v=>v.k);return vs.flatMap(k=>base.map(id=>mkS(id,k)))}
-const vs=S.vow.filter(k=>VI[k]),out=[];if(!vs.length||S.plain)sel.forEach(id=>out.push(mkL(id)));vs.forEach(k=>sel.forEach(id=>{if(!LI[id].fin)out.push(mkS(id,k))}));return out.length?out:sel.map(mkL)}
+if(m==='syll'){let base=sel.filter(id=>!LI[id].fin);if(!base.length)base=CORE;const vs=S.vow.length?S.vow:V.map(v=>v.k);return vs.flatMap(k=>base.filter(id=>canV(id,k)).map(id=>mkS(id,k)))}
+const vs=S.vow.filter(k=>VI[k]),out=[];if(!vs.length||S.plain)sel.forEach(id=>out.push(mkL(id)));vs.forEach(k=>sel.forEach(id=>{if(canV(id,k))out.push(mkS(id,k))}));return out.length?out:sel.map(mkL)}
 function setPrompt(main,sub,tag,cls){const pr=$('#pr');pr.className='pr'+(cls?' '+cls:'');$('#pMain').textContent=main;$('#pSub').textContent=sub;$('#pTag').hidden=!tag;$('#pTag').textContent=tag||'';void pr.offsetWidth;pr.classList.add('pop')}
 function nextQ(){if(!G.on)return;if(G.mode==='spell')return nextW();
 const P=pool(),last=G.q&&G.q.t.key,cand=P.length>1?P.filter(x=>x.key!==last):P,ld=lotd().id;
 const ws=cand.map(x=>1+2*(1-mprog(x.key))+(G.miss.has(x.key)?3:0)+(x.lid===ld?2:0));let r=Math.random()*ws.reduce((a,b)=>a+b,0),t=cand[cand.length-1];for(let i=0;i<cand.length;i++){r-=ws[i];if(r<=0){t=cand[i];break}}
 const boss=G.mode==='boss',n=boss?9:G.ok<4?3:G.ok<10?6:9,lk=likeOf(t.lid);let tiers;
 if(t.k==='L'){const uni=L.map(l=>mkL(l.id)),look=shuf(uni.filter(x=>lk.includes(x.lid)));tiers=[boss?look.slice(0,5):n>3?look.slice(0,2):[],boss?shuf(uni.filter(x=>LOOK.includes(x.lid))):[],shuf(P.filter(x=>x.k==='L')),shuf(uni)]}
-else{const uni=L.filter(l=>!l.fin).flatMap(l=>V.map(v=>mkS(l.id,v.k)));tiers=[shuf(uni.filter(x=>x.lid===t.lid)).slice(0,n>3?2:1),n>3?shuf(uni.filter(x=>lk.includes(x.lid)&&x.vk===t.vk)).slice(0,2):[],shuf(P.filter(x=>x.k==='S')),shuf(uni)]}
+else{const uni=L.filter(l=>!l.fin).flatMap(l=>V.filter(v=>canV(l.id,v.k)).map(v=>mkS(l.id,v.k)));tiers=[shuf(uni.filter(x=>x.lid===t.lid)).slice(0,n>3?2:1),n>3?shuf(uni.filter(x=>lk.includes(x.lid)&&x.vk===t.vk)).slice(0,2):[],shuf(P.filter(x=>x.k==='S')),shuf(uni)]}
 const pick=[],sp=new Set([t.p]),sg=new Set([t.g]);for(const tier of tiers)for(const x of tier){if(pick.length>=n-1)break;if(sp.has(x.p)||sg.has(x.g))continue;pick.push(x);sp.add(x.p);sg.add(x.g)}
 const gold=G.ok>=3&&Math.random()<.07;
 G.q={t,tiles:shuf([t,...pick]),hard:pick.some(x=>lk.includes(x.lid)),at:performance.now(),done:false,gold,lotd:t.lid===ld&&t.k==='L'};
