@@ -161,7 +161,7 @@ h3{font-size:17px;margin:26px 0 4px}.sm{font-size:14px}
 </style>
 <section id="pick" class="scr">
   <header class="hd"><button class="ib" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Your letters</h2><span class="r" id="pkCount">0</span></header>
-  <div class="sets" id="sets"><button data-set="all">All</button><button data-set="none">None</button><button data-set="core">Core 22</button><button data-set="fin">Finals</button><button data-set="look">Look-alikes</button><button data-set="weak">Needs work</button></div>
+  <div class="sets" id="sets"><button data-set="text">Paste homework</button><button data-set="all">All</button><button data-set="none">None</button><button data-set="core">Core 22</button><button data-set="fin">Finals</button><button data-set="look">Look-alikes</button><button data-set="weak">Needs work</button></div>
   <p class="hint" id="pkName">Tap letters to add or remove them.</p>
   <div class="lg he" id="lg" dir="rtl"></div>
   <div class="legend"><span><i class="t1"></i>Bronze · 3 right</span><span><i class="t2"></i>Silver · mastered</span><span><i class="t3"></i>Gold · 20 right at 90%</span></div>
@@ -240,6 +240,8 @@ html.fever .gm{color:var(--aci);text-shadow:none}html.fever .pips i.f{background
 .med{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--ac);color:var(--aci);line-height:1;letter-spacing:-.02em}
 .wmini{flex:none;min-width:64px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:24px;padding:0 8px}
 .chipl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.fnd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.fnd span{min-width:46px;height:50px;padding:0 9px;border-radius:12px;background:var(--sf);display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:24px;line-height:1}.fnd small{font:700 13px Manrope,sans-serif;color:var(--mut)}
+.sets [data-set=text]{background:var(--ink);color:var(--bg)}
 .chipl button{min-height:44px;padding:0 14px;border-radius:12px;background:var(--sf);display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.chipl .he{font-size:24px}
 .btns{display:grid;gap:10px;margin-top:22px}
 .sub{font-size:15px;font-weight:800;margin:24px 0 2px;text-align:left}
@@ -657,12 +659,49 @@ if(t==='common'){sfx.coin();confetti(60)}else{sfx.up();confetti(t==='epic'?200:1
 /* picker + menus */
 $('#lg').addEventListener('click',e=>{const b=e.target.closest('.lt');if(!b)return;const id=b.dataset.id,l=LI[id],on=!S.sel.includes(id);S.sel=on?[...S.sel,id]:S.sel.filter(x=>x!==id);b.setAttribute('aria-pressed',on);
 $('#pkName').textContent=`${l.n} · ${l.s==='silent'?'silent':'“'+l.s+'”'}${tier(id)?' · '+['','bronze','silver','gold'][tier(id)]:''}`;say(l.h);save();pkCount()});
-$('#sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.set;let s;
+$('#sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.set;let s;if(k==='text'){openPaste();return}
 if(k==='all')s=L.map(l=>l.id);else if(k==='none')s=[];else if(k==='core')s=CORE.slice();else if(k==='fin')s=FIN.slice();else if(k==='look')s=L.map(l=>l.id).filter(id=>LOOK.includes(id));
 else{s=L.filter(l=>{const[c,w]=stat(l.id);return c+w>0&&!isM(l.id)}).sort((a,b)=>mprog(a.id)-mprog(b.id)).slice(0,10).map(l=>l.id);if(!s.length){toast('Nothing to work on yet','Play a round first and your tricky letters show up here');return}}
 S.sel=s;save();rPick();$('#pkName').textContent=b.textContent+' · '+s.length+' letters'});
 $('#vr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.v,v=VI[k];S.vow=S.vow.includes(k)?S.vow.filter(x=>x!==k):[...S.vow,k];save();rPick();
 $('#pkName').textContent=v.n+' · '+(k==='sv'?'short “e” or silent':'“'+v.s+'”')+(S.vow.includes(k)?'':' · removed');if(S.vow.includes(k))say('בּ'+v.m)});
+/* letters from pasted text */
+const CH2ID={};L.forEach(l=>{const b=l.g.normalize('NFD')[0];if(!'בכפש'.includes(b))CH2ID[b]=l.id});
+const VOWC={0x05B7:'pa',0x05B2:'pa',0x05B8:'ka',0x05C7:'ka',0x05B4:'ch',0x05B5:'ts',0x05B6:'sg',0x05B1:'sg',0x05B9:'oc',0x05BA:'oc',0x05B3:'oc',0x05BB:'kb',0x05B0:'sv'};
+function scanText(txt){const t=String(txt||'').slice(0,20000).normalize('NFD'),units=[];
+for(const ch of t){const c=ch.codePointAt(0);if(c>=0x05D0&&c<=0x05EA)units.push({b:ch,m:new Set()});else if(c>=0x0591&&c<=0x05C7&&units.length&&units[units.length-1].b)units[units.length-1].m.add(c);else units.push({})}
+const pointed=units.some(u=>u.b&&[...u.m].some(c=>(c>=0x05B0&&c<=0x05BC)||c===0x05C1||c===0x05C2||c===0x05C7));
+const vowOf=u=>{for(const c of u.m)if(VOWC[c])return VOWC[c];return null};
+const idsOf=u=>{const d=u.m.has(0x05BC);switch(u.b){case 'ב':return pointed?[d?'bet':'vet']:['bet','vet'];case 'כ':return pointed?[d?'kaf':'chaf']:['kaf','chaf'];case 'פ':return pointed?[d?'pey':'fey']:['pey','fey'];
+case 'ש':return u.m.has(0x05C2)?['sin']:u.m.has(0x05C1)||pointed?['shin']:['shin','sin']}return CH2ID[u.b]?[CH2ID[u.b]]:[]};
+const recs=[],extraV=[];let prev=null;
+for(const u of units){if(!u.b){prev=null;continue}const v=vowOf(u),d=u.m.has(0x05BC);
+if(pointed&&u.b==='ו'&&!v&&d){if(prev&&!prev.v)prev.v='sh';else extraV.push('sh');continue}
+if(pointed&&u.b==='ו'&&v==='oc'&&!d&&prev&&!prev.v){prev.v='ov';continue}
+if(pointed&&u.b==='י'&&!v&&!d&&prev&&(prev.v==='ch'||prev.v==='ts')){prev.v=prev.v==='ch'?'cy':'ty';continue}
+prev={ids:idsOf(u),v};recs.push(prev)}
+const lc={},vc={};recs.forEach(r=>{r.ids.forEach(id=>lc[id]=(lc[id]||0)+1);if(r.v)vc[r.v]=(vc[r.v]||0)+1});extraV.forEach(k=>vc[k]=(vc[k]||0)+1);
+return{pointed,letters:L.filter(l=>lc[l.id]).map(l=>[l.id,lc[l.id]]),vowels:V.filter(v=>vc[v.k]).map(v=>[v.k,vc[v.k]])}}
+let pasteDraft='';
+function openPaste(){let res=null,tmr=0;
+sheet(`<h2>Pick letters from text</h2><p class="mut" style="margin-top:6px">Paste Hebrew from your homework or a worksheet. Every letter and vowel mark in it gets picked for you.</p>
+<div class="af" style="margin-top:14px"><textarea id="txIn" class="he" dir="rtl" rows="5" placeholder="שָׁלוֹם עוֹלָם" style="font-family:var(--hf),'Noto Sans Hebrew',serif;font-size:22px;line-height:1.6"></textarea>
+<button class="ghost" type="button" data-paste>Paste from clipboard</button><p class="aerr" id="txErr" style="margin-top:0"></p></div>
+<div id="txOut" hidden style="text-align:left"><p class="sub" id="txL"></p><div class="fnd he" id="txLs" dir="rtl"></div><p class="sub" id="txV"></p><div class="fnd he" id="txVs" dir="rtl"></div><p class="note" id="txNote"></p>
+<div class="btns"><button class="cta" data-use>Practice only these</button><button class="ghost" data-add>Add to my letters</button></div></div>`,
+async e=>{if(e.target.closest('[data-paste]')){try{const t=await navigator.clipboard.readText();if(t){$('#txIn').value=t;run()}else $('#txIn').focus()}catch(x){$('#txIn').focus();$('#txErr').classList.add('okm');$('#txErr').textContent='Long-press in the box and tap Paste.'}return}
+const use=e.target.closest('[data-use]'),add=e.target.closest('[data-add]');if(!(use||add)||!res)return;
+const ls=res.letters.map(x=>x[0]),vs=res.vowels.map(x=>x[0]);
+if(use){S.sel=ls.slice();S.vow=vs.slice()}else{S.sel=[...new Set([...S.sel,...ls])];S.vow=[...new Set([...S.vow,...vs])]}
+pasteDraft='';save();closeSheet();rPick();$('#pkName').textContent=`Picked ${ls.length} letter${ls.length===1?'':'s'}${vs.length?' and '+vs.length+' vowel'+(vs.length===1?'':'s'):''} from your text`;toast(use?'Letters set from your text':'Letters added from your text',ls.length+' letters'+(vs.length?' · '+vs.length+' vowels':''))});
+const ti=$('#txIn');ti.value=pasteDraft;
+function run(){pasteDraft=ti.value;const er=$('#txErr');er.classList.remove('okm');er.textContent='';if(!ti.value.trim()){$('#txOut').hidden=true;res=null;return}
+res=scanText(ti.value);if(!res.letters.length&&!res.vowels.length){$('#txOut').hidden=true;er.textContent='No Hebrew letters found. Paste text written in Hebrew letters.';res=null;return}
+$('#txOut').hidden=false;$('#txL').textContent=`${res.letters.length} letter${res.letters.length===1?'':'s'} found`;
+$('#txLs').innerHTML=res.letters.map(([id,n])=>`<span title="${LI[id].n}">${LI[id].g}<small>${n}</small></span>`).join('');
+$('#txV').textContent=res.vowels.length?`${res.vowels.length} vowel${res.vowels.length===1?'':'s'} found`:'No vowel marks found';$('#txVs').innerHTML=res.vowels.map(([k,n])=>`<span title="${VI[k].n}">בּ${VI[k].m}<small>${n}</small></span>`).join('');
+$('#txNote').textContent=res.pointed?'':'This text has no vowel dots, so both forms of ב, כ, פ and ש are included.'}
+ti.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(run,150)});if(ti.value)run();else ti.focus()}
 $('#vsets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vow=b.dataset.vs==='all'?V.map(v=>v.k):[];save();rPick();$('#pkName').textContent=S.vow.length?'All 12 vowels added':'Vowels cleared'});
 $('#plainTog').addEventListener('change',e=>{S.plain=e.target.checked;save()});
 $('#lgL').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)openL(b.dataset.l)});
