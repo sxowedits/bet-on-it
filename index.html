@@ -59,8 +59,8 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .boss{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--ac);color:var(--aci);border-radius:20px;padding:16px;margin-bottom:10px}
 .boss .bi2{flex:none;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--aci) 18%,transparent);display:grid;place-items:center;font-weight:800;font-size:20px}
 .boss b{display:block;font-size:16px}.boss span{font-size:14px;opacity:.85}
-.daily{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.daily .card{display:flex;align-items:center;gap:12px;text-align:left;min-height:76px;padding:14px}
+.daily{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.daily .card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;min-height:112px;padding:12px}
 .daily b,.wide b{display:block;font-size:15px;line-height:1.3}.daily span,.wide span{font-size:13px;color:var(--mut)}
 .ring{width:40px;height:40px;flex:none}.ring circle{transition:stroke-dashoffset .8s}
 .gift svg{width:30px;height:30px;flex:none;color:var(--mut)}
@@ -74,6 +74,18 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .menu button{background:var(--sf);border-radius:20px;padding:14px;text-align:left;min-height:104px;display:flex;flex-direction:column}
 .menu svg{width:24px;height:24px;margin-bottom:auto}.menu b{font-size:15px;margin-top:12px}.menu small{font-size:13px;color:var(--mut);line-height:1.3}
 .foot{margin-top:18px;font-size:13px;color:var(--mut);text-align:center}
+.gemc svg{width:16px;height:16px;vertical-align:-3px;margin-right:2px}.buy svg,.chip svg{flex:none}
+.pmap{position:relative;margin-top:10px}.pmap svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pn{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--sf);display:grid;place-items:center;font-size:30px;line-height:1;color:var(--mut);z-index:1}
+.pn.done{background:var(--ac);color:var(--aci)}.pn.ready{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--gold);animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+.pl2{position:absolute;transform:translateY(-50%);font-size:14px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:4px}.pl2 svg{width:16px;height:16px}.clm{color:#c48f00}
+.bp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding:12px;border-radius:22px;background:#f6e3b0;box-shadow:inset 0 0 0 3px #c9a24a;color:#2a1f05}
+.st{position:relative;background:rgba(255,255,255,.55);border-radius:14px;padding:10px 4px 8px;text-align:center}.st b{display:block;font-size:17px;line-height:1.5}.st span{display:block;font-size:13px;opacity:.8;line-height:1.3}.st.no{opacity:.5}.st i{position:absolute;top:6px;left:8px;font:800 13px Manrope,sans-serif;font-style:normal}
+.gemtop{display:flex;align-items:center;gap:12px}.gemtop>svg{width:44px;height:44px;flex:none}.gemtop .grow{flex:1}.gemtop b{display:block;font-size:20px}.gemtop .grow span{font-size:13px;color:var(--mut)}
+.howl{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.8}
+.wheel{position:relative;width:260px;height:260px;margin:14px auto 10px}.wheel svg{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.75,.15,1)}.ptr{position:absolute;left:50%;top:-8px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid var(--ink);transform:translateX(-50%);z-index:2}
+.petbig{display:grid;place-items:center}.petbig svg{width:230px;height:230px}#petMood{text-align:center;font-weight:700;margin:4px 0 14px}
+.lc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.lc button{width:44px;height:44px;border-radius:12px;background:var(--sf);font-size:22px;line-height:1}.lc button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <div id="app">
 <style>
@@ -115,7 +127,7 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
     <div class="chips"><button class="ib snd" aria-label="Sound"></button><button class="av" id="avBtn" aria-label="Account"></button></div>
   </header>
   <div class="card lvl"><div class="row"><b id="lvN">Level 1</b><span id="lvT" class="mut">Beginner</span><span class="r2"><span class="chip cold" id="hStreak" title="Day streak"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.5 2c.6 3.6 4.9 5.6 4.9 11a5.4 5.4 0 0 1-10.8 0c0-2.6 1.3-4.2 2.4-5.6.3 1.6 1 2.7 2.1 3.3.4-2.9 1-5.4 1.4-8.7z"/></svg><b>0</b><span id="hFz"></span></span>
-      <span class="chip" id="hCoins" title="Coins"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f2b705"/><circle cx="12" cy="12" r="5.4" fill="none" stroke="#b98800" stroke-width="1.8"/></svg><b>0</b></span></span></div><div class="bar"><i id="lvBar"></i></div><p class="xp" id="lvX">0 / 100 XP</p></div>
+      <span class="chip" id="hGems" title="Gems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 5-1.5 14h-7L7 7z" fill="#CECBF6"/><path d="M7 7l5 2.5V21H8.5z" fill="#AFA9EC"/><path d="M12 2l5 5-1.5 14h-7L7 7z" fill="none" stroke="#534AB7" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 7l5 2.5L17 7M12 9.5V21" fill="none" stroke="#534AB7" stroke-width="1" stroke-linejoin="round"/></svg><b>0</b></span><span class="chip" id="hCoins" title="Coins"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f2b705"/><circle cx="12" cy="12" r="5.4" fill="none" stroke="#b98800" stroke-width="1.8"/></svg><b>0</b></span></span></div><div class="bar"><i id="lvBar"></i></div><p class="xp" id="lvX">0 / 100 XP</p></div>
   <div class="modes" id="modes"></div>
   <button class="play" id="playBtn" aria-label="Play a round">
     <div class="deck" id="deck"></div>
@@ -123,9 +135,11 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
     <span class="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
   </button>
   <div id="bossSlot"></div>
+  <div id="repairSlot"></div>
   <div class="daily">
     <div class="card"><svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" style="stroke:var(--ln)" stroke-width="5"/><circle id="gR" cx="20" cy="20" r="16" fill="none" style="stroke:var(--ac)" stroke-width="5" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" transform="rotate(-90 20 20)"/></svg><div><b>Daily goal</b><span id="goalTx">0 of 3 rounds</span></div></div>
     <button class="card gift" id="giftBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3.5 13h17M12 9v11.5M12 9C10 5 6.5 5 6.5 7.2S12 9 12 9zm0 0c2-4 5.5-4 5.5-1.8S12 9 12 9z"/></svg><div><b>Daily gift</b><span id="giftTx">Ready to open</span></div></button>
+    <button class="card gift" id="spinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg><div><b>Daily spin</b><span id="spinTx">Ready</span></div></button>
   </div>
   <button class="card wide" id="lotd"></button>
   <div class="card wide" id="wkCard"></div>
@@ -133,6 +147,9 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
     <button data-go="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/></svg><b>Letters</b><small id="mPick"></small></button>
     <button data-go="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg><b>Learn</b><small id="mLearn"></small></button>
     <button data-go="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6.5" y="3.5" width="13" height="17" rx="2.5"/><path d="M4.5 6.5v12a2 2 0 0 0 2 2"/><path d="M10 9h6M10 12.5h4"/></svg><b>Words</b><small id="mWords"></small></button>
+    <button data-go="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4.5c8 0 12 2 12 5s-12 2.5-12 5.5 4 4.5 12 4.5" stroke-dasharray="2.5 3"/><circle cx="6" cy="4.5" r="2" fill="currentColor"/><path d="M18 17v-3l3 1.5z" fill="currentColor"/></svg><b>Path</b><small id="mPath"></small></button>
+    <button data-go="gems"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l5 5-1.5 14h-7L7 7.5z"/><path d="M7 7.5l5 2.5 5-2.5M12 10v11.5"/></svg><b>Gems</b><small id="mGems"></small></button>
+    <button data-go="pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 14a7.5 7 0 0 1 15 0v2.5a3.5 3.5 0 0 1-3.5 3.5H8a3.5 3.5 0 0 1-3.5-3.5z"/><circle cx="9.5" cy="12.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1.1" fill="currentColor"/><path d="M10 16c1.2.9 2.8.9 4 0"/></svg><b>Pet</b><small id="mPet"></small></button>
     <button data-go="badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="14.5" r="6"/><path d="M8.5 3.5l2 5.5M15.5 3.5l-2 5.5M12 12v5"/></svg><b>Badges</b><small id="mBadges"></small></button>
     <button data-go="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20.5v-6h4.5v6M9.75 20.5V9h4.5v11.5M15.5 20.5v-8.5H20v8.5"/><path d="M3 20.5h18"/></svg><b id="mBoardT">Family</b><small id="mBoard">This week</small></button>
     <button data-go="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg><b>Shop</b><small id="mShop"></small></button>
@@ -258,6 +275,7 @@ html.fever .gm{color:var(--aci);text-shadow:none}html.fever .pips i.f{background
     <div id="eRows"></div>
   </div>
   <div id="eWords"></div>
+  <div id="eGems"></div>
   <div id="eBadges"></div>
   <div id="eMiss"></div>
   <div class="btns"><button class="cta" id="eAgain">Play again</button><button class="ghost" id="ePractice">Practice the ones I missed</button><button class="ghost" data-go="home">Home</button></div>
@@ -305,6 +323,28 @@ html.fever .gm{color:var(--aci);text-shadow:none}html.fever .pips i.f{background
   <p class="mut sm">Master a letter (silver ring) to unlock its word.</p>
   <div class="wl" id="wl"></div>
 </section>
+<section id="path" class="scr">
+  <header class="hd"><button class="ib" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Treasure path</h2><span class="r" id="ptCount"></span></header>
+  <p class="mut sm">Master a letter (silver ring) to reach its stop, then tap it to claim the prize. Every 5th stop has a gem, and Tav at the end has a big one.</p>
+  <div class="pmap" id="pmap"></div>
+</section>
+<section id="gems" class="scr">
+  <header class="hd"><button class="ib" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Gems</h2></header>
+  <div class="card gemtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 5-1.5 14h-7L7 7z" fill="#CECBF6"/><path d="M7 7l5 2.5V21H8.5z" fill="#AFA9EC"/><path d="M12 2l5 5-1.5 14h-7L7 7z" fill="none" stroke="#534AB7" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 7l5 2.5L17 7M12 9.5V21" fill="none" stroke="#534AB7" stroke-width="1" stroke-linejoin="round"/></svg><span class="grow"><b id="gmCount">0 gems</b><span id="gmSub"></span></span><button class="buy" id="gmTrade">Trade 1 for 100 coins</button></div>
+  <h3>The breastplate</h3><p class="mut sm">The high priest’s breastplate (the choshen) held 12 stones in 4 rows. Every gem you earn is one of them. Finish a row for 150 coins, and all 12 for 1,000 coins and the Choshen gold theme. Stone names follow common translations.</p>
+  <div class="bp" id="bp" dir="rtl"></div>
+  <div id="combine"></div>
+  <h3>How to earn gems</h3><ul class="howl"><li>Gold ring on a letter: 1</li><li>Perfect round (15+ right, no misses): 1</li><li>3 golden questions in one round: 1</li><li>Every 7 days of streak: 1</li><li>Boss win: 2 · weekly challenge: 2</li><li>Treasure path, epic chests and the daily spin: sometimes</li></ul>
+  <h3>Spend gems</h3><div class="sl" id="gmSpend"></div>
+</section>
+<section id="pet" class="scr">
+  <header class="hd"><button class="ib" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Your pet</h2></header>
+  <div class="petbig" id="petBig"></div>
+  <p id="petMood"></p>
+  <form class="af" id="petF" novalidate><input id="petName" maxlength="16" placeholder="Name your pet" autocomplete="off"></form>
+  <div class="card" style="margin-top:12px"><div class="row" style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px"><span id="petStage"></span><span class="mut" id="petXp" style="font-size:14px"></span></div><div class="bar"><i id="petBar"></i></div><p class="note">Your pet grows a little with every right answer: Baby, Kid, Teen, Grown, then Royal.</p></div>
+  <h3>Pick its letter</h3><div class="lc he" id="petL" dir="rtl"></div>
+</section>
 <section id="badges" class="scr">
   <header class="hd"><button class="ib" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Badges</h2><span class="r" id="bdCount"></span></header>
   <div class="card"><b>This week</b><div class="wkst" id="wkst"></div></div>
@@ -320,6 +360,7 @@ html.fever .gm{color:var(--aci);text-shadow:none}html.fever .pips i.f{background
   <header class="hd"><button class="ib" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Shop</h2></header>
   <div class="bal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f2b705"/><circle cx="12" cy="12" r="5.4" fill="none" stroke="#b98800" stroke-width="1.8"/></svg><span id="shCoins">0</span></div>
   <p class="mut sm">Earn coins from rounds, golden questions, badges, level-ups, boss rounds, chests and your daily goal.</p>
+  <p class="mut sm" id="shGems" style="font-weight:700"></p>
   <h3>Power-ups</h3><div class="sl" id="shP"></div>
   <h3>Letter styles</h3><div class="sl" id="shF"></div>
   <h3>Themes</h3><div class="sl" id="shT"></div>
@@ -426,7 +467,7 @@ const likeOf=id=>[...new Set(LIKE.filter(g=>g.includes(id)).flat())].filter(x=>x
 const PLAIN=[...'אבגדהוזחטיכךלמםנןסעפףצץקרשת'];
 const LIKEP=[['ב','כ'],['ד','ר','ך'],['ה','ח','ת'],['ו','ז','ן','י'],['ס','ם'],['ט','מ'],['ע','צ'],['ג','נ'],['פ','ף'],['צ','ץ'],['ה','ק']];
 const likeP=g=>[...new Set(LIKEP.filter(x=>x.includes(g)).flat())].filter(x=>x!==g);
-const V=[{k:'pa',m:'\u05B7',n:'Patach',s:'a'},{k:'ka',m:'\u05B8',n:'Kamatz',s:'a'},{k:'cy',m:'\u05B4\u05D9',n:'Chirik with yod',s:'i'},{k:'ch',m:'\u05B4',n:'Chirik',s:'i'},{k:'ty',m:'\u05B5\u05D9',n:'Tsere with yod',s:'e'},{k:'ts',m:'\u05B5',n:'Tsere',s:'e'},{k:'sg',m:'\u05B6',n:'Segol',s:'e'},{k:'ov',m:'\u05D5\u05B9',n:'Cholam with vav',s:'o'},{k:'oc',m:'\u05B9',n:'Cholam',s:'o'},{k:'sh',m:'\u05D5\u05BC',n:'Shuruk',s:'u'},{k:'kb',m:'\u05BB',n:'Kubutz',s:'u'},{k:'sv',m:'\u05B0',n:'Sheva',s:"'"}];
+const V=[{k:'pa',m:'\u05B7',n:'Patach',s:'a'},{k:'ka',m:'\u05B8',n:'Kamatz',s:'a'},{k:'cy',m:'\u05B4\u05D9',n:'Chirik with yod',s:'i'},{k:'ch',m:'\u05B4',n:'Chirik',s:'i'},{k:'ty',m:'\u05B5\u05D9',n:'Tsere with yod',s:'ay'},{k:'ts',m:'\u05B5',n:'Tsere',s:'ay'},{k:'sg',m:'\u05B6',n:'Segol',s:'e'},{k:'ov',m:'\u05D5\u05B9',n:'Cholam with vav',s:'o'},{k:'oc',m:'\u05B9',n:'Cholam',s:'o'},{k:'sh',m:'\u05D5\u05BC',n:'Shuruk',s:'u'},{k:'kb',m:'\u05BB',n:'Kubutz',s:'u'},{k:'sv',m:'\u05B0',n:'Sheva',s:"'"}];
 const OLDV={a:['pa','ka'],e:['ty','ts','sg'],i:['cy','ch'],o:['ov','oc'],u:['sh','kb']};
 const canV=(id,k)=>!LI[id].fin&&!(k==='sv'&&LI[id].s==='silent');
 const VI=Object.fromEntries(V.map(v=>[v.k,v]));
@@ -438,7 +479,10 @@ const TH=[{id:'paper',n:'Paper',d:'Follows light and dark mode',p:0,c:null},
 {id:'midnight',n:'Midnight',p:400,c:['#0a0f24','#e9edff','#8b93b6','#141b38','#232b4e','#7aa2ff','#0a0f24'],dark:1},
 {id:'rose',n:'Rose',p:500,c:['#fdf1f4','#2b0f19','#8a616d','#f7dee5','#efcad5','#d93a72','#ffffff']},
 {id:'forest',n:'Forest',p:650,c:['#0f1a14','#e7f2ea','#89a393','#17271e','#25392d','#5fd38d','#0f1a14'],dark:1},
-{id:'mono',n:'Mono',p:800,c:['#ffffff','#000000','#686868','#efefef','#dcdcdc','#000000','#ffffff']}];
+{id:'mono',n:'Mono',p:800,c:['#ffffff','#000000','#686868','#efefef','#dcdcdc','#000000','#ffffff']},
+{id:'sapphire',n:'Sapphire',d:'Gem theme · deep blue',g:8,c:['#0b1633','#e8efff','#8d9cc4','#13234a','#22356a','#4f8dff','#0b1633'],dark:1},
+{id:'ruby',n:'Ruby night',d:'Gem theme · dark red',g:8,c:['#1d0a10','#ffe9ee','#c08a97','#2c121a','#45202b','#ff4d6d','#1d0a10'],dark:1},
+{id:'choshen',n:'Choshen gold',d:'Reward for finishing the breastplate',reward:1,c:['#fff8e6','#2a1f05','#7b6a43','#f8ecc9','#ecdcae','#b8860b','#ffffff']}];
 const FS=[{id:'sans',n:'Clean',d:'Clear and modern',p:0,f:"'Noto Sans Hebrew'",w:500},{id:'bold',n:'Bold',d:'Heavy and easy to spot',p:150,f:"'Noto Sans Hebrew'",w:800},{id:'serif',n:'Classic',d:'The look of printed books',p:250,f:"'Noto Serif Hebrew'",w:500},
 {id:'handjet',n:'Pixel',d:'Handjet · a dot-matrix look',p:350,f:"'Handjet Ot'",w:600},{id:'spray',n:'Spray paint',d:'Rubik Spray Paint · street art',p:450,f:"'Rubik Spray Ot'",w:400}];
 const PU={time:{n:'+10 seconds',s:'+10s',d:'Adds 10 seconds to a round',p:60},half:{n:'50/50',s:'50/50',d:'Clears half the wrong answers',p:40},hint:{n:'Hint',s:'Hint',d:'Shows the answer, half points',p:30}};
@@ -496,7 +540,12 @@ const B=[
 ['epic','✦','Lucky','Open an epic chest',s=>s.epics>=1],
 ['r25','25','Dedicated','Play 25 rounds',s=>s.rounds>=25],
 ['c1k','1k','Thousand','1,000 right answers',s=>s.tc>=1000],
-['style','◐','New look','Unlock a theme or style',s=>s.owned.length>1||s.fonts.length>1]
+['style','◐','New look','Unlock a theme or style',s=>s.owned.length>1||s.fonts.length>1],
+['gem1','◆','First gem','Earn a gem',s=>s.gemsEver>=1],
+['stones6','6/12','Half a breastplate','Find 6 different stones',()=>stonesFound()>=6],
+['stones12','12/12','Breastplate complete','Find all 12 stones',()=>stonesFound()>=12],
+['path22','א→ת','Path walker','Finish the treasure path',s=>CORE.every(id=>s.path[id])],
+['pet5','♛','Royal pet','Grow your pet to Royal',()=>petStage()>=4]
 ].map(([id,sy,n,d,f])=>({id,sy,n,d,f}));
 
 const pad=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -511,9 +560,9 @@ const MODE=INCLAUDE?'claude':FBOK?'fb':'local';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 let KEY=MODE==='claude'?'ot-hebrew-v1':'boi-guest-v1';
 const DEF={v:2,xp:0,coins:0,best:0,rounds:0,tc:0,syl:0,streak:0,last:'',gDay:'',gN:0,gift:'',badges:{},st:{},sel:L.map(l=>l.id),vow:[],plain:true,mode:'classic',snd:true,theme:'paper',owned:['paper'],font:'sans',fonts:['sans'],
-pu:{time:1,half:1,hint:1},freeze:0,words:{},bests:{},ghost:{},golden:0,fevers:0,bossBeat:0,bossWins:0,spelled:0,wk:null,ws:null,recap:null,wkDone:0,epics:0,at:0};
+pu:{time:1,half:1,hint:1},freeze:0,gems:0,gemsEver:0,stones:{},rowsDone:[],path:{},spin:'',pet:{l:'alef',name:'',xp:0},gemConf:false,gemConfOn:false,words:{},bests:{},ghost:{},golden:0,fevers:0,bossBeat:0,bossWins:0,spelled:0,wk:null,ws:null,recap:null,wkDone:0,epics:0,at:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
-function fix(o){const s=Object.assign(clone(DEF),o||{});if(!MODES[s.mode])s.mode='classic';s.pu=Object.assign({time:0,half:0,hint:0},s.pu);for(const k of['badges','st','words','bests','ghost'])if(!s[k]||typeof s[k]!=='object')s[k]={};
+function fix(o){const s=Object.assign(clone(DEF),o||{});if(!MODES[s.mode])s.mode='classic';s.pu=Object.assign({time:0,half:0,hint:0},s.pu);for(const k of['badges','st','words','bests','ghost','stones','path'])if(!s[k]||typeof s[k]!=='object')s[k]={};if(!Array.isArray(s.rowsDone))s.rowsDone=[];s.pet=Object.assign({l:'alef',name:'',xp:0},s.pet&&typeof s.pet==='object'?s.pet:{});s.gems=N(s.gems);s.gemsEver=Math.max(N(s.gemsEver),s.gems);
 for(const k of['sel','vow','owned','fonts'])if(!Array.isArray(s[k]))s[k]=clone(DEF[k]);s.vow=[...new Set(s.vow.flatMap(k=>OLDV[k]||[k]))].filter(k=>VI[k]);return s}
 function loadLocal(){try{const j=JSON.parse(lsGet(KEY));if(j&&typeof j==='object')return fix(j)}catch(e){}return fix(null)}
 let S=loadLocal();
@@ -552,6 +601,7 @@ coin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f2b705"/><ci
 gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3.5 13h17M12 9v11.5M12 9C10 5 6.5 5 6.5 7.2S12 9 12 9zm0 0c2-4 5.5-4 5.5-1.8S12 9 12 9z"/></svg>',
 lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
 user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>',
+gem:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 5-1.5 14h-7L7 7z" fill="#CECBF6"/><path d="M7 7l5 2.5V21H8.5z" fill="#AFA9EC"/><path d="M12 2l5 5-1.5 14h-7L7 7z" fill="none" stroke="#534AB7" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 7l5 2.5L17 7M12 9.5V21" fill="none" stroke="#534AB7" stroke-width="1" stroke-linejoin="round"/></svg>',
 snow:'<svg class="fz" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 19 5.8v5.6c0 4.5-3 7.9-7 9.6-4-1.7-7-5.1-7-9.6V5.8z" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.6" stroke-linejoin="round"/><g fill="none" stroke="#185FA5" stroke-linecap="round"><path stroke-width="1.25" d="M12 11.7L12 7.1M12 11.7L15.98 9.4M12 11.7L15.98 14M12 11.7L12 16.3M12 11.7L8.02 14M12 11.7L8.02 9.4"/><path stroke-width=".95" d="M12 9.8L13.11 9.03M12 9.8L10.89 9.03M12 8.45L12.82 7.88M12 8.45L11.18 7.88M13.65 10.75L14.87 11.32M13.65 10.75L13.76 9.41M14.81 10.07L15.72 10.5M14.81 10.07L14.9 9.08M13.65 12.65L13.76 13.99M13.65 12.65L14.87 12.08M14.81 13.32L14.9 14.32M14.81 13.32L15.72 12.9M12 13.6L10.89 14.37M12 13.6L13.11 14.37M12 14.95L11.18 15.52M12 14.95L12.82 15.52M10.35 12.65L9.13 12.08M10.35 12.65L10.24 13.99M9.19 13.32L8.28 12.9M9.19 13.32L9.1 14.32M10.35 10.75L10.24 9.41M10.35 10.75L9.13 11.32M9.19 10.07L9.1 9.08M9.19 10.07L8.28 10.5"/></g></svg>'};
 function sndIcons(){$$('.snd').forEach(b=>{b.innerHTML=S.snd?IC.on:IC.off;b.setAttribute('aria-pressed',S.snd)});$('#pSay').innerHTML=IC.on}
 
@@ -571,16 +621,16 @@ $('#sh').addEventListener('click',e=>{if(e.target.id==='sh'){closeSheet();return
 const fx=$('#fx'),cx=fx.getContext('2d');let parts=[],fxOn=false;
 function col(v){const p=document.createElement('i');p.style.cssText='position:absolute;color:var('+v+')';document.body.append(p);const c=getComputedStyle(p).color;p.remove();return c}
 function confetti(n=120){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const dpr=devicePixelRatio||1,Wd=innerWidth,H=innerHeight;fx.width=Wd*dpr;fx.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-const cs=[col('--ac'),col('--ink'),'#ff4a3d','#f2b705','#22c55e'];for(let i=0;i<n;i++)parts.push({x:Wd/2+(Math.random()-.5)*Wd*.4,y:H*.3,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,w:Math.random()*6+5,h:Math.random()*4+3,a:Math.random()*6,va:(Math.random()-.5)*.35,c:cs[i%cs.length]});
+const gm=S.gemConf&&S.gemConfOn,cs=gm?STONES.map(x=>x.c):[col('--ac'),col('--ink'),'#ff4a3d','#f2b705','#22c55e'];for(let i=0;i<n;i++)parts.push({x:Wd/2+(Math.random()-.5)*Wd*.4,y:H*.3,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,w:Math.random()*6+5,h:Math.random()*4+3,a:Math.random()*6,va:(Math.random()-.5)*.35,c:cs[i%cs.length],d:gm});
 if(!fxOn){fxOn=true;requestAnimationFrame(step)}}
-function step(){const H=innerHeight;cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.y<H+30);for(const p of parts){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+function step(){const H=innerHeight;cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.y<H+30);for(const p of parts){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;if(p.d){const z=p.w*.75;cx.beginPath();cx.moveTo(0,-z);cx.lineTo(z*.7,0);cx.lineTo(0,z*1.1);cx.lineTo(-z*.7,0);cx.closePath();cx.fill()}else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
 if(parts.length)requestAnimationFrame(step);else{fxOn=false;cx.clearRect(0,0,fx.width,fx.height)}}
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
 
 /* screens */
 function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='game')document.documentElement.classList.remove('fever');
-const r={home:rHome,pick:rPick,learn:rLearn,words:rWords,badges:rBadges,board:rBoard,shop:rShop,auth:rAuth}[id];r&&r();window.scrollTo(0,0)}
+const r={home:rHome,pick:rPick,learn:rLearn,words:rWords,badges:rBadges,board:rBoard,shop:rShop,auth:rAuth,path:rPath,gems:rGems,pet:rPet}[id];r&&r();window.scrollTo(0,0)}
 function rHome(){roll();const td=today(),lv=LV(),sn=streakNow();$('#hStreak b').textContent=sn;$('#hStreak').className='chip '+(S.last===td?'hot':'cold');
 $('#hFz').innerHTML=S.freeze?IC.snow+S.freeze:'';$('#hStreak').title=`Day streak${S.freeze?' · '+S.freeze+' streak freeze'+(S.freeze>1?'s':''):''}`;$('#hCoins b').textContent=S.coins.toLocaleString();
 const li=lvInfo(S.xp);$('#lvN').textContent='Level '+li.lv;$('#lvT').textContent=title(li.lv);$('#lvX').textContent=li.into+' / '+li.need+' XP';$('#lvBar').style.width=li.into/li.need*100+'%';
@@ -597,6 +647,9 @@ const ld=lotd();$('#lotd').innerHTML=`<span class="gb he">${ld.g}</span><span cl
 const wk=S.wk,wd=WKI[wk.id],pct=Math.min(1,wk.n/wd.goal);
 $('#wkCard').innerHTML=`<span class="gb">${IC.gift}</span><span class="grow"><b>${wd.n}</b><span>${wk.done?(wk.claimed?'Done. New challenge Monday':'Complete! Claim your epic chest'):wd.d+' · '+daysLeft()+' day'+(daysLeft()===1?'':'s')+' left'}</span><div class="bar"><i style="width:${pct*100}%"></i></div><span>${Math.min(wk.n,wd.goal).toLocaleString()} / ${wd.goal.toLocaleString()}${!wk.done&&wd.tip?' · '+wd.tip:''}</span></span>${wk.done&&!wk.claimed?'<button class="claim" id="claimBtn">Claim</button>':''}`;
 $('#wkCard .gb svg').style.cssText='width:28px;height:28px;color:'+(wk.done&&!wk.claimed?'#d99a00':'var(--mut)');
+$('#hGems b').textContent=S.gems;$('#spinTx').textContent=S.spin===today()?'Back tomorrow':'Ready';$('#spinBtn').classList.toggle('ready',S.spin!==today());
+$('#repairSlot').innerHTML=repairable()?`<button class="card wide" id="repairBtn"><span class="gb">${IC.gem}</span><span class="grow"><b>Your ${S.streak}-day streak ended</b><span>Repair it for 3 gems · you have ${S.gems}</span></span></button>`:'';
+const pr=CORE.filter(id=>isM(id)&&!S.path[id]).length;$('#mPath').textContent=pr?pr+' ready':CORE.filter(id=>S.path[id]).length+' of 22';$('#mGems').textContent=stonesFound()+'/12 stones';$('#mPet').textContent=({happy:'Happy',hungry:'Hungry',sleepy:'Sleepy'})[petMood()];
 $('#mPick').textContent=sel.length===L.length?'All 31':sel.length+' chosen';$('#mLearn').textContent=L.filter(l=>isM(l.id)).length+' mastered';$('#mWords').textContent=Object.keys(S.words).length+' of 31';
 $('#mBadges').textContent=Object.keys(S.badges).length+' of '+B.length;$('#mShop').textContent=(S.pu.time+S.pu.half+S.pu.hint)+' power-ups';
 $('#foot').textContent=`Best ${S.best} · ${S.rounds} round${S.rounds===1?'':'s'} played · ${synced?'Saved to your account':'Saved on this device'}`;sndIcons();
@@ -611,8 +664,8 @@ $('#vt').innerHTML=V.map(v=>`<div><span class="he">בּ${v.m}</span><p><b>${v.n}
 function rWords(){$('#wdCount').textContent=Object.keys(S.words).length+' / 31';$('#wl').innerHTML=L.map(l=>{const w=W[l.id];return S.words[l.id]?`<button class="wc" data-w="${l.id}"><span class="he">${w.w}</span><b>${w.m}</b><span>${w.t} · ${l.n}</span></button>`:`<button class="wc lock" data-l="${l.id}"><span class="he">${l.g}</span><b>Locked</b><span>Master ${l.n}</span><div class="bar"><i style="width:${mprog(l.id)*100}%"></i></div></button>`}).join('')}
 function rBadges(){const w=S.ws;$('#wkst').innerHTML=[[w.rounds,'rounds'],[w.ok,'right'],[w.score.toLocaleString(),'points'],[w.mast,'mastered']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 $('#bdCount').textContent=Object.keys(S.badges).length+' / '+B.length;$('#bg').innerHTML=B.map(b=>`<div class="bd${S.badges[b.id]?'':' lock'}"><span class="med">${b.sy}</span><b>${b.n}</b><span>${b.d}</span></div>`).join('')}
-const btn=(k,it,own,on)=>on?`<button class="buy on" disabled>In use</button>`:own?`<button class="buy use" data-buy="${k}:${it.id}">Use</button>`:`<button class="buy${S.coins<it.p?' poor':''}" data-buy="${k}:${it.id}">${IC.coin}${it.p}</button>`;
-function rShop(){$('#shCoins').textContent=S.coins.toLocaleString();
+const btn=(k,it,own,on)=>on?`<button class="buy on" disabled>In use</button>`:own?`<button class="buy use" data-buy="${k}:${it.id}">Use</button>`:it.reward?`<button class="buy on" disabled>Locked</button>`:it.g?`<button class="buy${S.gems<it.g?' poor':''}" data-buy="${k}:${it.id}">${IC.gem}${it.g}</button>`:`<button class="buy${S.coins<it.p?' poor':''}" data-buy="${k}:${it.id}">${IC.coin}${it.p}</button>`;
+function rShop(){$('#shCoins').textContent=S.coins.toLocaleString();$('#shGems').innerHTML=`<span class="gemc">${IC.gem}</span>${S.gems} gem${S.gems===1?'':'s'} · spend them on the Gems screen or on gem themes below`;
 $('#shP').innerHTML=Object.entries(PU).map(([k,p])=>`<div class="si"><span class="pi">${p.s}</span><span class="nm"><b>${p.n}</b><span>${p.d} · you have ${S.pu[k]}</span></span><button class="buy${S.coins<p.p?' poor':''}" data-buy="p:${k}">${IC.coin}${p.p}</button></div>`).join('')+
 `<div class="si"><span class="pi">${IC.snow.replace('class="fz"','style="width:32px;height:32px"')}</span><span class="nm"><b>Streak freeze</b><span>Saves your streak if you miss a day · ${S.freeze} of 2</span></span>${S.freeze>=2?'<button class="buy on" disabled>Full</button>':`<button class="buy${S.coins<FREEZE?' poor':''}" data-buy="p:freeze">${IC.coin}${FREEZE}</button>`}</div>`;
 $('#shF').innerHTML=FS.map(f=>`<div class="si"><span class="fs" style="font-family:${f.f.replace(/'/g,'&#39;')};font-weight:${f.w}">אבג</span><span class="nm"><b>${f.n}</b><span>${f.d}</span></span>${btn('f',f,S.fonts.includes(f.id),S.font===f.id)}</div>`).join('');
@@ -643,18 +696,18 @@ function openW(id){const w=W[id],l=LI[id];sheet(`<p class="mut">Word card · ${l
 e=>{if(e.target.closest('[data-say]'))say(w.w,true);else if(e.target.closest('[data-x]'))closeSheet()});say(w.w)}
 
 /* chests */
-function chestReward(t){const r={coins:0,items:[]};if(t==='common')r.coins=20+Math.floor(Math.random()*41);
+function chestReward(t,src){const r={coins:0,items:[]};if(src==='weekly'){giveGems(2,true);r.items.push('2 gems')}else if(src==='daily'&&(t==='epic'&&Math.random()<.4||t==='rare'&&Math.random()<.08)){const f=giveGems(1,true)[0];r.items.push('a gem ('+f.st.t+')')}if(t==='common')r.coins=20+Math.floor(Math.random()*41);
 if(t==='rare'){r.coins=80+Math.floor(Math.random()*61);const k=pickOne(Object.keys(PU));S.pu[k]++;r.items.push(PU[k].n+' power-up')}
-if(t==='epic'){r.coins=200;const un=TH.filter(x=>!S.owned.includes(x.id));if(un.length){const th=pickOne(un);S.owned.push(th.id);r.items.push(th.n+' theme')}else r.coins+=300;if(S.freeze<2){S.freeze++;r.items.push('Streak freeze')}S.epics++}
+if(t==='epic'){r.coins=200;const un=TH.filter(x=>!S.owned.includes(x.id)&&x.p>0);if(un.length){const th=pickOne(un);S.owned.push(th.id);r.items.push(th.n+' theme')}else r.coins+=300;if(S.freeze<2){S.freeze++;r.items.push('Streak freeze')}S.epics++}
 S.coins+=r.coins;return r}
-function openChest(kind){const daily=kind==='daily';if(daily&&S.gift===today()){toast('Come back tomorrow','A new gift every day');return}
-if(!daily&&!(S.wk.done&&!S.wk.claimed))return;const sk=Math.min(streakNow(),10);let opened=false;
-sheet(`<p class="mut">${daily?'Daily gift':'Weekly challenge reward'}</p><button class="box${daily?'':' ep'}" id="box">${IC.gift}</button><h2 id="boxTx">Tap to open</h2><p class="mut" id="boxSub">${daily?(sk>1?'Your streak raises the odds of a rare or epic chest':'Keep a streak for better chests'):'A guaranteed epic chest'}</p><div class="btns"><button class="ghost" data-x>Close</button></div>`,
+function openChest(kind){const daily=kind==='daily',weekly=kind==='weekly';if(daily&&S.gift===today()){toast('Come back tomorrow','A new gift every day');return}
+if(weekly&&!(S.wk.done&&!S.wk.claimed))return;const sk=Math.min(streakNow(),10);let opened=false;
+sheet(`<p class="mut">${daily?'Daily gift':weekly?'Weekly challenge reward':kind==='gem'?'Gem chest':'Combined stones'}</p><button class="box${daily?'':' ep'}" id="box">${IC.gift}</button><h2 id="boxTx">Tap to open</h2><p class="mut" id="boxSub">${daily?(sk>1?'Your streak raises the odds of a rare or epic chest':'Keep a streak for better chests'):weekly?'A guaranteed epic chest with 2 gems':'A guaranteed epic chest'}</p><div class="btns"><button class="ghost" data-x>Close</button></div>`,
 e=>{if(e.target.closest('[data-x]')){closeSheet();return}if(!e.target.closest('#box')||opened)return;opened=true;
-const r=Math.random(),t=daily?(r<.04+sk*.005?'epic':r<.26+sk*.015?'rare':'common'):'epic';if(daily)S.gift=today();else{S.wk.claimed=true;S.wkDone++}
-const rw=chestReward(t);checkBadges(null).forEach(showBadge);save();const bx=$('#box');bx.classList.add('open',t);bx.textContent='+'+rw.coins;
+const r=Math.random(),t=daily?(r<.04+sk*.005?'epic':r<.26+sk*.015?'rare':'common'):'epic';if(daily)S.gift=today();else if(weekly){S.wk.claimed=true;S.wkDone++}
+const rw=chestReward(t,kind);checkBadges(null).forEach(showBadge);save();const bx=$('#box');bx.classList.add('open',t);bx.textContent='+'+rw.coins;
 $('#boxTx').textContent=(t==='epic'?'Epic':t==='rare'?'Rare':'Common')+' chest';$('#boxSub').textContent=[rw.coins+' coins',...rw.items].join(' · ');
-if(t==='common'){sfx.coin();confetti(60)}else{sfx.up();confetti(t==='epic'?200:120)}},rHome)}
+if(t==='common'){sfx.coin();confetti(60)}else{sfx.up();confetti(t==='epic'?200:120)}},()=>{const on=$('.scr.on');if(on)show(on.id)})}
 
 /* picker + menus */
 $('#lg').addEventListener('click',e=>{const b=e.target.closest('.lt');if(!b)return;const id=b.dataset.id,l=LI[id],on=!S.sel.includes(id);S.sel=on?[...S.sel,id]:S.sel.filter(x=>x!==id);b.setAttribute('aria-pressed',on);
@@ -736,7 +789,7 @@ $('#home').addEventListener('click',e=>{if(e.target.closest('#bossBtn'))start('b
 function buy(k,id){if(k==='p'){const it=id==='freeze'?{p:FREEZE,n:'Streak freeze'}:PU[id];if(id==='freeze'&&S.freeze>=2)return;if(S.coins<it.p){toast('Not enough coins',(it.p-S.coins)+' more to go. Play a round!');return}
 S.coins-=it.p;if(id==='freeze')S.freeze++;else S.pu[id]++;sfx.coin();toast('Got '+it.n,id==='freeze'?'Your streak is safe for a missed day':'Use it during a round');save();rShop();return}
 const list=k==='t'?TH:FS,it=list.find(x=>x.id===id),own=k==='t'?S.owned:S.fonts;if(!it)return;
-if(!own.includes(id)){if(S.coins<it.p){toast('Not enough coins',(it.p-S.coins)+' more to go. Play a round!');return}S.coins-=it.p;own.push(id);sfx.coin();confetti(70);toast('Unlocked '+it.n,'Now in use');checkBadges(null).forEach(showBadge)}
+if(!own.includes(id)){if(it.reward){toast('Finish the breastplate to unlock it','Collect all 12 stones');return}if(it.g){if(S.gems<it.g){toast('Not enough gems',(it.g-S.gems)+' more to go');return}S.gems-=it.g}else{if(S.coins<it.p){toast('Not enough coins',(it.p-S.coins)+' more to go. Play a round!');return}S.coins-=it.p}own.push(id);sfx.coin();confetti(70);toast('Unlocked '+it.n,'Now in use');checkBadges(null).forEach(showBadge)}
 if(k==='t')S.theme=id;else S.font=id;applyTheme();save();rShop()}
 function showBadge(b){later(()=>{toast('Badge: '+b.n,'+40 coins',b.sy);sfx.coin()})}
 function checkBadges(r){const got=[];for(const b of B){if(S.badges[b.id])continue;let ok=false;try{ok=b.f(S,r)}catch(e){}if(ok){S.badges[b.id]=Date.now();S.coins+=40;got.push(b)}}return got}
@@ -811,11 +864,11 @@ S.pu[k]--;G.used++;save();puRender();tone(880,.1,'triangle',.1)}
 function loop(){if(!G.on)return;if(!G.paused){const el=elapsed(),left=Math.max(0,G.dur+G.bonus-el),sec=Math.ceil(left/1000),e=Math.floor(el/1000);
 $('#tFill').style.width=Math.min(100,left/G.dur*100)+'%';while(G.trace.length<=e)G.trace.push(G.score);
 if(G.fevUntil&&el>G.fevUntil)endFever();
-if(sec!==G.sec){G.sec=sec;$('#gTime').textContent=sec;$('#game').classList.toggle('low',sec<=10);if(sec<=5&&sec>0)sfx.tick();ghostTx()}if(left<=0){finish();return}}requestAnimationFrame(loop)}
+if(sec!==G.sec){G.sec=sec;$('#gTime').textContent=sec;$('#game').classList.toggle('low',sec<=10);if(sec<=5&&sec>0)sfx.tick();ghostTx()}if(left<=0){if(!G.revived&&S.gems>0&&G.mode!=='practice')offerRevive();else{finish();return}}}requestAnimationFrame(loop)}
 function start(mode=S.mode,only){if(MODES[mode]&&LV()<MODES[mode].lv)mode='classic';if(mode==='listen'&&!canSay())mode='classic';if(mode==='boss'&&!bossReady())mode='classic';
 G.mode=mode;G.only=only||null;if(mode!=='spell'&&!pool().length){toast('Pick some letters first');show('pick');return}ac();unlockSpeech();closeSheet();
 const dur=mode==='boss'?45:mode==='practice'?60:MODES[mode].dur;
-Object.assign(G,{on:false,paused:false,score:0,combo:0,best:0,ok:0,bad:0,fast:0,hard:0,syl:0,fin:0,gq:0,gc:0,fevers:0,words:0,used:0,bonus:0,pz:0,q:null,sp:null,miss:new Map(),sec:-1,dur:dur*1000,trace:[],fevUntil:0,
+Object.assign(G,{on:false,paused:false,revived:false,score:0,combo:0,best:0,ok:0,bad:0,fast:0,hard:0,syl:0,fin:0,gq:0,gc:0,fevers:0,words:0,used:0,bonus:0,pz:0,q:null,sp:null,miss:new Map(),sec:-1,dur:dur*1000,trace:[],fevUntil:0,
 goal:mode==='boss'?bossGoal(bossTier()):0,tierB:bossTier(),m0:new Set(L.filter(l=>isM(l.id)).map(l=>l.id)),g0:new Set(L.filter(l=>tier(l.id)===3).map(l=>l.id))});
 show('game');endFever();hud();$('#tg').innerHTML='';$('#slots').hidden=true;$('#tFill').style.width='100%';$('#gTime').textContent=dur;$('#game').classList.remove('low');puRender();
 const sub=mode==='boss'?`Boss round · score ${G.goal} to win`:mode==='practice'?'Practice round':MODES[mode].d;
@@ -842,10 +895,12 @@ if(G.gc){coins+=G.gc;rows.push(['Golden questions',G.gc])}
 if(R.wrong===0&&R.correct>=15){coins+=20;xp+=20;rows.push(['Perfect round',20])}
 let bossWin=false;if(md==='boss'&&R.score>=G.goal){bossWin=true;S.bossBeat=Math.max(N(S.bossBeat),G.tierB);S.bossWins++;const bc=bossCoins(G.tierB);coins+=bc;xp+=100;rows.push(['Boss reward',bc])}
 S.rounds++;S.tc+=R.correct;S.syl+=G.syl;S.golden+=G.gq;S.fevers+=G.fevers;S.spelled+=G.words;if(R.score>S.best)S.best=R.score;
-let froze=0;if(S.last!==td){const gap=S.last?daysBetween(S.last,td):99;if(gap===1)S.streak++;else if(gap>1&&gap-1<=S.freeze&&S.streak>0){froze=gap-1;S.freeze-=froze;S.streak++}else S.streak=1;S.last=td}
+const st0=S.streak;let froze=0;if(S.last!==td){const gap=S.last?daysBetween(S.last,td):99;if(gap===1)S.streak++;else if(gap>1&&gap-1<=S.freeze&&S.streak>0){froze=gap-1;S.freeze-=froze;S.streak++}else S.streak=1;S.last=td}
 if(S.gDay!==td){S.gDay=td;S.gN=0}S.gN++;const goalNow=S.gN===GOAL;if(goalNow){coins+=60;rows.push(['Daily goal',60])}
 const newBest=GHOSTS.includes(md)&&R.score>prevBest&&R.score>0;if(newBest){S.bests[md]=R.score;S.ghost[md]=G.trace.concat([G.score]).slice(0,240)}
 const newM=L.filter(l=>isM(l.id)&&!G.m0.has(l.id)),newW=newM.filter(l=>!S.words[l.id]);newW.forEach(l=>S.words[l.id]=Date.now());const newG=L.filter(l=>tier(l.id)===3&&!G.g0.has(l.id));
+const gemN=newG.length+(R.wrong===0&&R.correct>=15?1:0)+(G.gq>=3?1:0)+(bossWin?2:0)+(S.streak>st0&&S.streak%7===0?1:0);tq=0;const gemsFound=gemN?giveGems(gemN,true):[];
+const pst0=petStage();S.pet.xp=N(S.pet.xp)+R.correct;const petUp=petStage()>pst0;
 S.xp+=xp;const ups=lvInfo(S.xp).lv-lv0;if(ups>0){coins+=ups*50;rows.push(['Level up',ups*50])}
 S.ws.rounds++;S.ws.ok+=R.correct;S.ws.score+=R.score;S.ws.mast+=newM.length;S.ws.words+=newW.length;
 const wd=WKI[S.wk.id];let wkNow=false;if(!S.wk.done){S.wk.n+=N(wd.f(R));if(S.wk.n>=wd.goal){S.wk.done=true;wkNow=true}}
@@ -856,11 +911,13 @@ $('#eBest').hidden=!newBest;$('#eSub').textContent=md==='boss'?(bossWin?`You hit
 $('#eOk').textContent=R.correct;$('#eAcc').textContent=Math.round(R.acc*100)+'%';$('#eCombo').textContent=R.best;
 const es=$('#eScore'),t0=performance.now();const cu=()=>{const k=Math.min(1,(performance.now()-t0)/900);es.textContent=Math.round(R.score*(1-(1-k)**3));if(k<1)requestAnimationFrame(cu)};cu();
 const total=rows.reduce((a,r)=>a+r[1],0),wdone=Math.min(S.wk.n,wd.goal);
-$('#eRows').innerHTML=`<div class="row"><span>XP</span><span>+${xp}${md==='listen'?' (×1.5)':''}</span></div>`+rows.filter(r=>r[1]).map(r=>`<div class="row"><span class="mut">${r[0]}</span><span class="gold">+${r[1]}</span></div>`).join('')+`<div class="row tot"><span>Coins earned</span><span class="gold">+${total}</span></div><div class="row"><span class="mut">${wd.n}</span><span class="mut">${S.wk.done?'Complete':wdone.toLocaleString()+' / '+wd.goal.toLocaleString()}</span></div>`;
+$('#eRows').innerHTML=`<div class="row"><span>XP</span><span>+${xp}${md==='listen'?' (×1.5)':''}</span></div>`+(gemN?`<div class="row"><span>Gems</span><span class="gemc" style="color:#534AB7">${IC.gem}+${gemN}</span></div>`:'')+rows.filter(r=>r[1]).map(r=>`<div class="row"><span class="mut">${r[0]}</span><span class="gold">+${r[1]}</span></div>`).join('')+`<div class="row tot"><span>Coins earned</span><span class="gold">+${total}</span></div><div class="row"><span class="mut">${wd.n}</span><span class="mut">${S.wk.done?'Complete':wdone.toLocaleString()+' / '+wd.goal.toLocaleString()}</span></div>`;
 const bi=lvInfo(xp0),ai=lvInfo(S.xp),bar=$('#eBar'),setW=(w,anim)=>{bar.style.transition=anim?'':'none';bar.style.width=w+'%';void bar.offsetWidth};
 setW(bi.into/bi.need*100,false);$('#eLv').textContent=bi.lv;$('#eXpTx').textContent=ai.into+' / '+ai.need+' XP';
 setTimeout(()=>{if(ups>0){setW(100,true);setTimeout(()=>{setW(0,false);$('#eLv').textContent=ai.lv;setW(ai.into/ai.need*100,true)},850)}else setW(ai.into/ai.need*100,true)},350);
 $('#eWords').innerHTML=newW.length?`<p class="sub">New word cards</p><div class="blist">${newW.map(l=>`<button class="bi" data-w="${l.id}"><span class="wmini he">${W[l.id].w}</span><div><b>${W[l.id].m}</b><span>${W[l.id].t} · you mastered ${l.n}</span></div></button>`).join('')}</div>`:'';
+$('#eGems').innerHTML=gemsFound.length?`<p class="sub">New gems</p><div class="blist">${gemsFound.map(f=>`<div class="bi"><span class="wmini">${stoneSvg(f.st.c,32)}</span><div><b>${f.st.t} · <span class="he">${f.st.h}</span></b><span>${f.st.e}${f.isNew?' · new stone for your breastplate':''}</span></div></div>`).join('')}</div>`:'';
+if(petUp)later(()=>{toast('Your pet grew!','Now a '+PET_ST[petStage()][1]);sfx.up()});
 $('#eBadges').innerHTML=nb.length?`<p class="sub">New badges</p><div class="blist">${nb.map(b=>`<div class="bi"><span class="med">${b.sy}</span><div><b>${b.n}</b><span>${b.d} · +40</span></div></div>`).join('')}</div>`:'';
 $('#eMiss').innerHTML=lastMiss.length?`<p class="sub">Missed this round</p><div class="chipl" style="justify-content:flex-start">${lastMiss.map(m=>`<button data-l="${m.lid}"><span class="he">${m.g}</span>${m.p}</button>`).join('')}</div>`:'';
 $('#ePractice').hidden=!lastMiss.length;$('#eAgain').textContent=md==='boss'&&!bossWin?'Fight the boss again':'Play again';
@@ -871,6 +928,86 @@ if(ups>0)setTimeout(()=>{const lv=ai.lv,un=Object.values(MODES).filter(m=>m.lv>l
 sheet(`<p class="mut">Level up</p><div class="lvup">${lv}</div><h2>${title(lv)}</h2><p class="mut" style="margin-top:6px">+${ups*50} coins${title(lv)!==title(lv0)?' · new title':''}</p>${un.length?`<p class="tag" style="margin-top:14px">Unlocked: ${un.join(', ')}</p>`:''}<div class="btns"><button class="cta" data-x>Keep going</button></div>`,e=>{if(e.target.closest('[data-x]'))closeSheet()})},1500)}
 $('#eAgain').addEventListener('click',()=>start(G.mode==='practice'?S.mode:G.mode));$('#ePractice').addEventListener('click',()=>start('practice',lastMiss));
 $('#end').addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-w]');if(!b)return;if(b.dataset.w)openW(b.dataset.w);else openL(b.dataset.l)});
+
+/* gems, breastplate, treasure path, daily spin, pet */
+const STONES=[{id:'odem',h:'אֹדֶם',t:'Odem',e:'ruby',c:'#E24B4A'},{id:'pitdah',h:'פִּטְדָה',t:'Pitdah',e:'topaz',c:'#EF9F27'},{id:'bareket',h:'בָּרֶקֶת',t:'Bareket',e:'emerald',c:'#1D9E75'},
+{id:'nofech',h:'נֹפֶךְ',t:'Nofech',e:'turquoise',c:'#2BB3C0'},{id:'sapir',h:'סַפִּיר',t:'Sapir',e:'sapphire',c:'#378ADD'},{id:'yahalom',h:'יַהֲלֹם',t:'Yahalom',e:'diamond',c:'#DCE8F5'},
+{id:'leshem',h:'לֶשֶׁם',t:'Leshem',e:'jacinth',c:'#D85A30'},{id:'shvo',h:'שְׁבוֹ',t:'Shvo',e:'agate',c:'#A08C78'},{id:'achlamah',h:'אַחְלָמָה',t:'Achlamah',e:'amethyst',c:'#7F77DD'},
+{id:'tarshish',h:'תַּרְשִׁישׁ',t:'Tarshish',e:'beryl',c:'#97C459'},{id:'shoham',h:'שֹׁהַם',t:'Shoham',e:'onyx',c:'#2C2C2A'},{id:'yashfeh',h:'יָשְׁפֵה',t:'Yashfeh',e:'jasper',c:'#993556'}];
+const stoneSvg=(c,sz)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="M12 2l5 5-1.5 14h-7L7 7z" fill="${c}"/><path d="M7 7l5 2.5V21H8.5z" fill="rgba(0,0,0,.2)"/><path d="M12 2l5 5-1.5 14h-7L7 7z" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 7l5 2.5L17 7M12 9.5V21" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".9" stroke-linejoin="round"/></svg>`;
+function giveGems(n,quiet){const out=[];for(let i=0;i<n;i++){S.gems++;S.gemsEver++;const miss=STONES.filter(s=>!S.stones[s.id]),st=miss.length&&Math.random()<.7?pickOne(miss):pickOne(STONES),isNew=!S.stones[st.id];S.stones[st.id]=(S.stones[st.id]||0)+1;out.push({st,isNew})}
+for(let r=0;r<4;r++){if(STONES.slice(r*3,r*3+3).every(s=>S.stones[s.id])&&!S.rowsDone.includes(r)){S.rowsDone.push(r);S.coins+=150;later(()=>{toast('Breastplate row '+(r+1)+' complete','+150 coins');sfx.coin()})}}
+if(STONES.every(s=>S.stones[s.id])&&!S.owned.includes('choshen')){S.owned.push('choshen');S.coins+=1000;later(()=>{toast('Breastplate complete!','+1,000 coins and the Choshen gold theme');sfx.up();confetti(220)})}
+if(!quiet)out.forEach(f=>later(()=>{toast((f.isNew?'New stone: ':'Gem: ')+f.st.t,f.st.e+(f.isNew?' · added to your breastplate':''));sfx.gold()}));return out}
+const stonesFound=()=>STONES.filter(s=>S.stones[s.id]).length;
+const repairable=()=>{if(N(S.streak)<2||!S.last)return false;const g=daysBetween(S.last,today());return g>=2&&g<=4&&g-1>N(S.freeze)};
+function repairStreak(){if(S.gems<3){toast('You need 3 gems','You have '+S.gems+'. Earn them from gold rings, perfect rounds and bosses.');return}S.gems-=3;S.last=yesterday();save();toast('Streak repaired','Play today to make it '+(S.streak+1)+' days');sfx.up();rHome()}
+function offerRevive(){G.paused=true;G.ps=performance.now();
+sheet(`<p class="mut">Time's up</p><h2>Keep going?</h2><p class="mut" style="margin-top:6px">Use 1 gem for 15 more seconds. Your ×${mult()} combo stays. You have ${S.gems} gem${S.gems===1?'':'s'}.</p><div class="btns"><button class="cta" data-rv>${IC.gem} Keep going · 1 gem</button><button class="ghost" data-end>Finish round</button></div>`,
+e=>{if(e.target.closest('[data-rv]')){shClose=null;S.gems--;G.revived=true;G.bonus+=15000;save();closeSheet();resume();banner('+15 seconds');sfx.gold()}else if(e.target.closest('[data-end]'))closeSheet()},()=>{G.paused=false;finish()})}
+/* treasure path */
+const pathCoins=i=>30+10*(i+1),pathGems=i=>i===CORE.length-1?3:(i+1)%5===0?1:0;
+function rPath(){const wrap=$('#pmap'),n=CORE.length,H=96,Wd=wrap.clientWidth||340,cx=Wd/2,amp=Math.min(100,Wd/2-60);
+const pts=CORE.map((id,i)=>[cx+Math.sin(i*.9)*amp,48+i*H]);wrap.style.height=(n*H)+'px';
+const done=CORE.filter(id=>S.path[id]).length,ready=CORE.filter(id=>isM(id)&&!S.path[id]).length;$('#ptCount').textContent=done+' / '+n;
+wrap.innerHTML=`<svg class="ln" aria-hidden="true"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" style="stroke:var(--ln)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12"/></svg>`+
+CORE.map((id,i)=>{const l=LI[id],st=S.path[id]?'done':isM(id)?'ready':'lock',[x,y]=pts[i],right=x<cx,g=pathGems(i),pr=`+${pathCoins(i)+(i===n-1?500:0)}${g?` · ${IC.gem}${g>1?'×'+g:''}`:''}`;
+return`<button class="pn ${st} he" data-p="${id}" style="left:${x}px;top:${y}px" aria-label="${l.n} stop, ${st==='done'?'claimed':st==='ready'?'ready to claim':'locked'}">${l.g}</button><span class="pl2" style="top:${y}px;${right?'left:'+(x+42)+'px':'right:'+(Wd-x+42)+'px'}">${st==='ready'?'<b class="clm">Claim</b> ':''}${st==='done'?'<span class="mut">Claimed</span>':pr}</span>`}).join('')}
+$('#pmap').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const id=b.dataset.p,i=CORE.indexOf(id),l=LI[id];
+if(S.path[id]){toast(l.n+' stop','Already claimed');return}if(!isM(id)){toast('Master '+l.n+' to reach this stop','Get it to a silver ring: 8 right at 85%');return}
+const c=pathCoins(i)+(i===CORE.length-1?500:0),g=pathGems(i);S.path[id]=Date.now();S.coins+=c;tq=0;const f=g?giveGems(g,true):[];checkBadges(null).forEach(showBadge);save();
+toast(l.n+' stop claimed','+'+c+' coins'+(g?' · '+g+' gem'+(g>1?'s':''):''));if(f.length)f.forEach(x=>later(()=>toast((x.isNew?'New stone: ':'Gem: ')+x.st.t,x.st.e)));sfx.up();confetti(g?160:80);rPath()});
+/* gems screen */
+function rGems(){$('#gmCount').textContent=S.gems+' gem'+(S.gems===1?'':'s');$('#gmSub').textContent=stonesFound()+' of 12 stones found';$('#gmTrade').classList.toggle('poor',S.gems<1);
+$('#bp').innerHTML=STONES.map(s=>{const n=S.stones[s.id]||0;return n?`<div class="st">${stoneSvg(s.c,40)}<b class="he">${s.h}</b><span>${s.t} · ${s.e}</span>${n>1?`<i>×${n}</i>`:''}</div>`:`<div class="st no">${stoneSvg('#d9cfb6',40)}<b>?</b><span>Not found yet</span></div>`}).join('');
+const dup=STONES.find(s=>(S.stones[s.id]||0)>=4);$('#combine').innerHTML=dup?`<button class="cta" id="cmbBtn" style="margin-top:12px">Combine 3 extra ${dup.t} into a gem chest</button>`:`<p class="note">Got 3 extra copies of one stone? You can combine them into a gem chest.</p>`;
+$('#gmSpend').innerHTML=`<div class="si"><span class="pi">${IC.gift}</span><span class="nm"><b>Gem chest</b><span>A guaranteed epic chest</span></span><button class="buy${S.gems<5?' poor':''}" data-gb="chest">${IC.gem}5</button></div>
+<div class="si"><span class="pi" style="font-size:22px">✦</span><span class="nm"><b>Gem confetti</b><span>Celebrations rain tiny gemstones</span></span>${S.gemConf?`<button class="buy use" data-gb="conf">${S.gemConfOn?'Turn off':'Turn on'}</button>`:`<button class="buy${S.gems<6?' poor':''}" data-gb="conf">${IC.gem}6</button>`}</div>
+<div class="si"><span class="pi">${IC.gem}</span><span class="nm"><b>Second chance</b><span>When time runs out, 1 gem buys 15 more seconds and keeps your combo</span></span></div>
+<div class="si"><span class="pi">${IC.snow.replace('class="fz"','style="width:30px;height:30px"')}</span><span class="nm"><b>Streak repair</b><span>After a missed day, 3 gems bring your streak back (on the home screen)</span></span></div>
+<div class="si"><span class="pi" style="background:#13234a;color:#4f8dff;font-size:24px" class="he">א</span><span class="nm"><b>Gem themes</b><span>Sapphire and Ruby night, in the shop</span></span><button class="buy use" data-go="shop">Shop</button></div>`}
+$('#gems').addEventListener('click',e=>{if(e.target.closest('#gmTrade')){if(S.gems<1){toast('No gems to trade yet');return}S.gems--;S.coins+=100;save();sfx.coin();toast('Traded 1 gem','+100 coins');rGems();return}
+if(e.target.closest('#cmbBtn')){const d=STONES.find(s=>(S.stones[s.id]||0)>=4);if(!d)return;S.stones[d.id]-=3;save();openChest('combine');return}
+const b=e.target.closest('[data-gb]');if(!b)return;if(b.dataset.gb==='chest'){if(S.gems<5){toast('You need 5 gems','You have '+S.gems);return}S.gems-=5;save();openChest('gem')}
+else{if(S.gemConf){S.gemConfOn=!S.gemConfOn;save();rGems();if(S.gemConfOn)confetti(90);return}if(S.gems<6){toast('You need 6 gems','You have '+S.gems);return}S.gems-=6;S.gemConf=true;S.gemConfOn=true;save();rGems();confetti(140);toast('Gem confetti unlocked','Every celebration now rains gemstones')}});
+/* daily spin */
+const SPIN=[{t:'30',w:22,c:30},{t:'Boost',w:14,pu:1},{t:'60',w:16,c:60},{t:'Freeze',w:6,fz:1},{t:'20',w:18,c:20},{t:'100',w:8,c:100},{t:'Gem',w:4,gem:1},{t:'40',w:12,c:40}];
+function wheelSvg(){const n=SPIN.length,sg=360/n,r=96,a=sg/2*Math.PI/180,x=r*Math.sin(a),y=-r*Math.cos(a);
+return SPIN.map((s,i)=>{const gem=s.gem,fill=gem?'#F2B705':i%2?'var(--ac)':'var(--sf)',tc=gem?'#2a1a00':i%2?'var(--aci)':'var(--ink)';
+return`<g transform="rotate(${i*sg})"><path d="M0 0L${-x} ${y}A${r} ${r} 0 0 1 ${x} ${y}Z" style="fill:${fill}" stroke="var(--bg)" stroke-width="2"/><text y="-62" text-anchor="middle" style="fill:${tc};font:800 15px Manrope,sans-serif">${s.c?s.t:''}</text>${s.c?'':`<text y="-62" text-anchor="middle" style="fill:${tc};font:800 13px Manrope,sans-serif">${s.t}</text>`}</g>`}).join('')+`<circle r="14" style="fill:var(--ink)"/>`}
+function openSpin(){if(S.spin===today()){toast('Come back tomorrow','One free spin every day');return}let spun=false;
+sheet(`<p class="mut">Daily spin</p><div class="wheel"><i class="ptr"></i><svg id="wh" viewBox="-100 -100 200 200">${wheelSvg()}</svg></div><h2 id="spTx">One free spin today</h2><p class="mut" id="spSub">Coins, power-ups, a streak freeze, or a rare gem</p><div class="btns"><button class="cta" data-spin>Spin</button><button class="ghost" data-x>Close</button></div>`,
+e=>{if(e.target.closest('[data-x]')){closeSheet();return}if(!e.target.closest('[data-spin]')||spun)return;spun=true;S.spin=today();save();
+const tot=SPIN.reduce((a,s)=>a+s.w,0);let r=Math.random()*tot,idx=0;for(let i=0;i<SPIN.length;i++){r-=SPIN[i].w;if(r<=0){idx=i;break}}
+const sg=360/SPIN.length,rot=360*5+(360-idx*sg)+(Math.random()-.5)*sg*.6,wh=$('#wh'),btn=e.target.closest('[data-spin]');btn.disabled=true;btn.textContent='Spinning…';tone(520,.08);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;wh.style.transform=`rotate(${rot}deg)`;
+setTimeout(()=>{const s=SPIN[idx];let tx='';if(s.c){S.coins+=s.c;tx=s.c+' coins'}else if(s.pu){const k=pickOne(Object.keys(PU));S.pu[k]++;tx='A '+PU[k].n+' power-up'}else if(s.fz){if(S.freeze<2){S.freeze++;tx='A streak freeze'}else{S.coins+=80;tx='80 coins (your freezes are full)'}}else{const f=giveGems(1,true)[0];tx='A gem: '+f.st.t+' ('+f.st.e+')'}
+save();if($('#spTx')){$('#spTx').textContent='You won '+tx.charAt(0).toLowerCase()+tx.slice(1)+'!';$('#spSub').textContent='Spin again tomorrow';btn.textContent='Nice';btn.disabled=false;btn.removeAttribute('data-spin');btn.setAttribute('data-x','')}
+s.gem?sfx.up():sfx.coin();confetti(s.gem?180:80)},rm?50:4300)},rHome)}
+/* pet */
+const PET_ST=[[0,'Baby'],[150,'Kid'],[500,'Teen'],[1200,'Grown'],[2500,'Royal']];
+const petStage=()=>{let s=0;PET_ST.forEach((t,i)=>{if(N(S.pet.xp)>=t[0])s=i});return s};
+const petMood=()=>S.last===today()?'happy':S.last===yesterday()?'hungry':S.last?'sleepy':'hungry';
+function petSvg(){const st=petStage(),md=petMood(),sc=[.7,.8,.9,1,1][st],g=(LI[S.pet.l]||LI.alef).g;
+const eyes=md==='sleepy'?'<path d="M-34 -16h18M16 -16h18" stroke="#111" stroke-width="5" stroke-linecap="round"/>':'<circle cx="-24" cy="-16" r="11" fill="#fff"/><circle cx="24" cy="-16" r="11" fill="#fff"/><circle cx="-22" cy="-14" r="5.5" fill="#111"/><circle cx="26" cy="-14" r="5.5" fill="#111"/>';
+const mouth=md==='happy'?'<path d="M-13 4q13 13 26 0" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>':md==='hungry'?'<ellipse cx="0" cy="8" rx="7" ry="6" fill="#111"/>':'<path d="M-8 7h16" stroke="#111" stroke-width="4" stroke-linecap="round"/>';
+return`<svg viewBox="-100 -100 200 200" role="img" aria-label="Your pet, ${PET_ST[st][1]}, ${md}"><g transform="translate(0 10) scale(${sc})">
+${st>=1?'<ellipse cx="-32" cy="66" rx="18" ry="10" style="fill:var(--ac)"/><ellipse cx="32" cy="66" rx="18" ry="10" style="fill:var(--ac)"/>':''}
+${st>=2&&st<4?'<path d="M0 -62q4 -22 -6 -34" fill="none" stroke="#4c9a3a" stroke-width="5" stroke-linecap="round"/><path d="M-6 -96q-22 -4 -24 14q20 4 24 -14z" fill="#63b04a"/>':''}
+<ellipse rx="76" ry="70" style="fill:var(--ac)"/><ellipse cx="-26" cy="-40" rx="18" ry="11" fill="#fff" opacity=".22"/>
+<circle cx="0" cy="38" r="26" fill="#fff"/><text x="0" y="50" text-anchor="middle" style="font:700 34px var(--hf),'Noto Sans Hebrew',serif;fill:#111">${g}</text>
+${eyes}${mouth}${st>=3?'<circle cx="-46" cy="6" r="9" fill="#ff8fa3" opacity=".7"/><circle cx="46" cy="6" r="9" fill="#ff8fa3" opacity=".7"/>':''}
+${st>=4?'<path d="M-34 -62l10 -26 14 16 10 -22 10 22 14 -16 10 26z" fill="#F2B705" stroke="#b98800" stroke-width="3" stroke-linejoin="round"/>':''}
+</g>${md==='sleepy'?'<text x="58" y="-56" style="font:800 22px Manrope,sans-serif;fill:var(--mut)">z</text><text x="74" y="-76" style="font:800 16px Manrope,sans-serif;fill:var(--mut)">z</text>':''}</svg>`}
+function rPet(){const st=petStage(),md=petMood(),nx=PET_ST[st+1];$('#petBig').innerHTML=petSvg();$('#petName').value=S.pet.name||'';
+$('#petMood').textContent=md==='happy'?'Happy! You practiced today.':md==='hungry'?'Hungry. Play a round to feed it.':'Fast asleep. Play a round to wake it up.';
+$('#petStage').textContent=PET_ST[st][1]+(nx?'':' · fully grown');$('#petXp').textContent=nx?`${N(S.pet.xp)} / ${nx[0]} to grow`:N(S.pet.xp)+' fed';
+$('#petBar').style.width=(nx?Math.min(100,(N(S.pet.xp)-PET_ST[st][0])/(nx[0]-PET_ST[st][0])*100):100)+'%';
+$('#petL').innerHTML=CORE.map(id=>`<button data-pl="${id}" aria-pressed="${S.pet.l===id}" aria-label="${LI[id].n}">${LI[id].g}</button>`).join('')}
+$('#petL').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;S.pet.l=b.dataset.pl;save();rPet()});
+$('#petF').addEventListener('submit',e=>{e.preventDefault();$('#petName').blur()});
+$('#petName').addEventListener('change',()=>{S.pet.name=$('#petName').value.trim().slice(0,16);save();if(S.pet.name)toast('Name saved','Say hi to '+S.pet.name)});
+$('#home').addEventListener('click',e=>{if(e.target.closest('#spinBtn'))openSpin();else if(e.target.closest('#repairBtn'))repairStreak()});
 
 function showRecap(){const r=S.recap;S.recap=null;save();if(!r)return;
 sheet(`<p class="mut">Last week</p><h2>${N(r.rounds)} round${N(r.rounds)===1?'':'s'} played</h2><div class="st3"><div><b>${N(r.ok)}</b><span>right answers</span></div><div><b>${N(r.score).toLocaleString()}</b><span>points</span></div><div><b>${N(r.mast)}</b><span>mastered</span></div></div><div class="st3" style="margin-top:0"><div><b>${N(r.words)}</b><span>word cards</span></div><div><b>${N(r.coins)}</b><span>coins</span></div><div><b>${streakNow()}</b><span>day streak</span></div></div><p class="mut">New this week: ${WKI[S.wk.id].n}</p><div class="btns"><button class="cta" data-x>Let's go</button></div>`,e=>{if(e.target.closest('[data-x]'))closeSheet()},rHome)}
